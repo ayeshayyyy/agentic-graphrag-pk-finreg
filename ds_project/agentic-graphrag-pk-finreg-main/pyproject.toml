@@ -1,0 +1,23 @@
+[project]
+name = "agentic-graphrag-pk-finreg"
+version = "0.1.0"
+description = "Agentic GraphRAG for multi-hop QA over Pakistani financial regulations (SBP, SECP, FBR)"
+requires-python = ">=3.11"
+dependencies = [
+    "requests>=2.32",
+    "beautifulsoup4>=4.12",
+    "lxml>=5.0",
+    "pydantic>=2.7",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "ruff>=0.5"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "."]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"

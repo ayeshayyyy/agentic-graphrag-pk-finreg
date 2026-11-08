@@ -1,0 +1,135 @@
+# The project backlog. scripts/sync_issues.py creates these on GitHub and is safe to rerun.
+# Task fields: title, ws, milestone, done (acceptance criteria), optional needs and state.
+
+milestones:
+  - {title: "M0 Data flowing", description: "GitHub live, scrapers collecting, SBP/SECP access settled, seed slice and contracts done, T4 spike recorded"}
+  - {title: "M1 Walking skeleton", description: "A seed query runs through the graph system, baseline, evaluation and UI"}
+  - {title: "M2 Full corpus", description: "Full corpus parsed, metrics and first KG built; baseline runs on it"}
+  - {title: "M3 Dev results", description: "A0 vs. A4 on dev, plus error analysis and tuning"}
+  - {title: "M4 Frozen system", description: "Code, KG and prompts tagged; test split unlocked; all ablations and human evaluation run"}
+  - {title: "M5 Release", description: "Paper, dataset, code and demo published"}
+
+labels:
+  ws:0-foundations: {color: "5319e7", description: "WS-0 Foundations"}
+  ws:a-corpus: {color: "0e8a16", description: "WS-A Corpus + parsing"}
+  ws:b-kg: {color: "1d76db", description: "WS-B KG construction"}
+  ws:c-agents: {color: "006b75", description: "WS-C Agents + synthesis"}
+  ws:d-baseline: {color: "fbca04", description: "WS-D Baseline RAG"}
+  ws:e-qa: {color: "d93f0b", description: "WS-E QA benchmark"}
+  ws:f-eval: {color: "b60205", description: "WS-F Evaluation harness"}
+  ws:g-demo: {color: "c2e0c6", description: "WS-G Demo UI"}
+  ws:h-paper: {color: "bfdadc", description: "WS-H Literature + paper"}
+  type:epic: {color: "3e4b9e", description: "Workstream tracking issue"}
+  type:task: {color: "ededed", description: "A unit of work"}
+  type:bug: {color: "d73a4a", description: "Something is broken"}
+  type:decision: {color: "f9d0c4", description: "A proposal fix or open decision"}
+  priority:high: {color: "e11d21", description: "On the critical path"}
+  blocked: {color: "000000", description: "Waiting on something else"}
+
+epics:
+  ws:0-foundations: "WS-0: Foundations"
+  ws:a-corpus: "WS-A: Corpus + parsing"
+  ws:b-kg: "WS-B: KG construction"
+  ws:c-agents: "WS-C: Agents + synthesis"
+  ws:d-baseline: "WS-D: Baseline RAG"
+  ws:e-qa: "WS-E: QA benchmark"
+  ws:f-eval: "WS-F: Evaluation harness"
+  ws:g-demo: "WS-G: Demo UI"
+  ws:h-paper: "WS-H: Literature + paper"
+
+tasks:
+  # Scrapers (done in the first push)
+  - {title: "Shared polite scraper client", ws: ws:a-corpus, milestone: "M0 Data flowing", state: closed, done: "robots.txt, rate limit, retry and stop-on-refusal enforced and tested"}
+  - {title: "SBP and SECP access test", ws: ws:a-corpus, milestone: "M0 Data flowing", state: closed, done: "Both refuse automated access with an honest User-Agent; recorded in docs/data_sources.md"}
+  - {title: "FBR scraper adapter", ws: ws:a-corpus, milestone: "M0 Data flowing", state: closed, done: "Current Ordinance, Rules and recent Finance Acts collected and verified"}
+  - {title: "HBL scraper adapter", ws: ws:a-corpus, milestone: "M0 Data flowing", state: closed, done: "English schedules of charges from 2025 onward collected and verified"}
+  - {title: "Meezan scraper adapter", ws: ws:a-corpus, milestone: "M0 Data flowing", state: closed, done: "Adapter works; dead links are tracked separately"}
+  - {title: "Manual import for blocked sites", ws: ws:a-corpus, milestone: "M0 Data flowing", state: closed, done: "Browser-downloaded PDFs enter the manifest with full provenance"}
+
+  # Corpus
+  - {title: "Download SBP documents by hand", ws: ws:a-corpus, milestone: "M0 Data flowing", priority: true, done: "Prudential Regulations (SME, Consumer, Corporate) and amending circulars imported, per docs/manual_download.md"}
+  - {title: "Download SECP documents by hand", ws: ws:a-corpus, milestone: "M0 Data flowing", priority: true, done: "Companies Act excerpts and relevant circulars imported, per docs/manual_download.md"}
+  - {title: "Ask SBP and SECP about bulk or research access", ws: ws:a-corpus, milestone: "M2 Full corpus", done: "Request sent and the reply or lack of one recorded"}
+  - {title: "Resolve Meezan dead schedule links", ws: ws:a-corpus, milestone: "M2 Full corpus", done: "Jul-Dec 2026, Jan-Jun 2025 and Jul-Dec 2025 redirect to the homepage; find the current URLs or drop them"}
+  - {title: "Add 2-3 more bank adapters, with public product terms", ws: ws:a-corpus, milestone: "M2 Full corpus", done: "Documents covering loan rescheduling or account opening are collected, not only fees"}
+  - {title: "Store raw PDFs in a private shared location", ws: ws:a-corpus, milestone: "M0 Data flowing", done: "Team can fetch data/raw from Drive or a private Kaggle Dataset, and --verify passes after download"}
+  - {title: "Curate the 15-20 document corpus", ws: ws:a-corpus, milestone: "M2 Full corpus", needs: "SBP and SECP downloads", done: "Final list with amending circulars, chosen so the proposal's example questions are answerable"}
+  - {title: "Page triage and OCR fallback", ws: ws:a-corpus, milestone: "M2 Full corpus", priority: true, done: "Pages with no text layer go to Tesseract. Finance Act 2025 is known to need this"}
+  - {title: "Structure-aware PDF parsing", ws: ws:a-corpus, milestone: "M2 Full corpus", priority: true, done: "Section labels correct on a 10-page sample per document family"}
+  - {title: "Table extraction into MetricTuple", ws: ws:a-corpus, milestone: "M2 Full corpus", priority: true, done: "Values match the PDF exactly on hand-checked tables"}
+  - {title: "Parent and child chunking", ws: ws:a-corpus, milestone: "M2 Full corpus", done: "Children stay under ~450 tokens; parents are 600-800 tokens with section metadata"}
+
+  # Foundations
+  - {title: "Freeze data contracts", ws: ws:0-foundations, milestone: "M0 Data flowing", state: closed, done: "Pydantic models for all contracts in src/contracts"}
+  - {title: "Build the seed slice", ws: ws:0-foundations, milestone: "M0 Data flowing", priority: true, needs: "First real documents", done: "2-3 real excerpts, 30-50 nodes, ~20 QA items and sample Answer JSON validate against the contracts"}
+  - {title: "T4 infrastructure spike", ws: ws:0-foundations, milestone: "M0 Data flowing", done: "4-bit loading, constrained JSON, throughput, quotas and model licences recorded in docs/infra.md"}
+
+  # KG
+  - {title: "Final ontology", ws: ws:b-kg, milestone: "M1 Walking skeleton", done: "docs/ontology.md covers all node types, relations and logic_group"}
+  - {title: "Gold extraction set", ws: ws:b-kg, milestone: "M1 Walking skeleton", done: "~30 chunks hand-annotated across regulators"}
+  - {title: "Rule-based graph pass", ws: ws:b-kg, milestone: "M2 Full corpus", done: "Tables become metric edges; structure becomes Provision and Regulation nodes"}
+  - {title: "LLM extraction with constrained decoding", ws: ws:b-kg, milestone: "M2 Full corpus", done: "Output always validates against the schema"}
+  - {title: "Extraction model bake-off", ws: ws:b-kg, milestone: "M2 Full corpus", done: "1.5B vs. 3B and zero-shot vs. few-shot scored on the gold set"}
+  - {title: "Canonicalisation", ws: ws:b-kg, milestone: "M2 Full corpus", done: "Alias dictionary and merges applied; core 100 entities reviewed by hand"}
+  - {title: "Build and save the NetworkX graph", ws: ws:b-kg, milestone: "M2 Full corpus", done: "Every edge has provenance; triple precision and recall reported"}
+
+  # Agents
+  - {title: "Query parser and entity linker", ws: ws:c-agents, milestone: "M1 Walking skeleton", done: "Constrained output; paraphrased seed questions link to the right nodes"}
+  - {title: "Graph traversal with path ranking", ws: ws:c-agents, milestone: "M1 Walking skeleton", done: "2-3 hops, hub penalty, superseded edges skipped"}
+  - {title: "Coverage check and vector fallback", ws: ws:c-agents, milestone: "M1 Walking skeleton", done: "Route is decided by rule and logged"}
+  - {title: "Context fusion and synthesis", ws: ws:c-agents, milestone: "M1 Walking skeleton", done: "Fixed token budget; cited answers with an abstain option"}
+  - {title: "Citation validator", ws: ws:c-agents, milestone: "M1 Walking skeleton", done: "Unresolved citations and unsupported numbers are caught in code"}
+  - {title: "LangGraph flow with guards", ws: ws:c-agents, milestone: "M1 Walking skeleton", done: "One retry at most, timeouts, full trace; no query can loop or hang"}
+
+  # Baseline
+  - {title: "Dense RAG baseline (A0)", ws: ws:d-baseline, milestone: "M1 Walking skeleton", done: "Same chunks, generator, budget and Answer contract as the graph system"}
+  - {title: "BM25 + dense baseline (A1)", ws: ws:d-baseline, milestone: "M2 Full corpus", done: "Runs through the same evaluate command"}
+
+  # QA benchmark
+  - {title: "Annotation guide", ws: ws:e-qa, milestone: "M1 Walking skeleton", done: "Covers question types, hops and evidence marking, with examples"}
+  - {title: "Pilot 30 questions", ws: ws:e-qa, milestone: "M1 Walking skeleton", needs: "Annotation guide", done: "Agreement measured and the guide revised"}
+  - {title: "Scale to 300-500 questions", ws: ws:e-qa, milestone: "M3 Dev results", priority: true, done: "Written from source documents with no KG access; includes ~10% unanswerable"}
+  - {title: "Second review and agreement", ws: ws:e-qa, milestone: "M3 Dev results", done: "Every item independently reviewed; Cohen's kappa reported"}
+  - {title: "Gold paths and locked split", ws: ws:e-qa, milestone: "M3 Dev results", done: "30/70 dev/test stratified split; test stays locked until M4"}
+
+  # Evaluation
+  - {title: "Evaluate command and RunRecord", ws: ws:f-eval, milestone: "M1 Walking skeleton", done: "One command runs any system on a split and records config, seed and versions"}
+  - {title: "Automatic metrics", ws: ws:f-eval, milestone: "M1 Walking skeleton", done: "All metrics in the plan's table produce output on the seed slice"}
+  - {title: "Faithfulness judge", ws: ws:f-eval, milestone: "M3 Dev results", done: "Local 7-8B judge plus NLI, correlation with human ratings reported"}
+  - {title: "Ablations A0-A7", ws: ws:f-eval, milestone: "M4 Frozen system", done: "All run on the test split after the M4 tag"}
+  - {title: "Statistics and error analysis", ws: ws:f-eval, milestone: "M4 Frozen system", done: "Paired bootstrap, McNemar's test, breakdown by type and failure mode"}
+  - {title: "Human evaluation", ws: ws:f-eval, milestone: "M4 Frozen system", done: "50-100 questions, 2-3 blind raters, agreement reported"}
+
+  # Demo
+  - {title: "Gradio UI on canned answers", ws: ws:g-demo, milestone: "M1 Walking skeleton", done: "Shows cited answer, route, sources, disclaimer and snapshot date"}
+  - {title: "PyVis evidence subgraph", ws: ws:g-demo, milestone: "M1 Walking skeleton", done: "Traversal path is shown for each answer"}
+  - {title: "Live and cached modes", ws: ws:g-demo, milestone: "M5 Release", done: "Works live on a T4, and cached mode works with no GPU"}
+
+  # Paper
+  - {title: "Rebuild related work with verified references", ws: ws:h-paper, milestone: "M2 Full corpus", done: "Every cited system confirmed; GraphRAG, LightRAG and HippoRAG added"}
+  - {title: "Novelty search log", ws: ws:h-paper, milestone: "M2 Full corpus", done: "The 'first' claim is supported by a documented search, or softened"}
+  - {title: "Draft intro, dataset and method sections", ws: ws:h-paper, milestone: "M3 Dev results", done: "Drafts complete while experiments run"}
+  - {title: "Dataset card and licence review", ws: ws:h-paper, milestone: "M5 Release", done: "Decide what can be published, given FBR's terms and SECP's content signals"}
+  - {title: "Results, limitations and final paper", ws: ws:h-paper, milestone: "M5 Release", done: "Every number traces to a RunRecord"}
+
+# Proposal fixes from PROJECT_PLAN.md section 1. Each becomes a type:decision issue.
+fixes:
+  - {title: "Chunks exceed the 512-token embedder limit", ws: ws:a-corpus}
+  - {title: "Add Regulator, Regulation and Provision nodes", ws: ws:b-kg}
+  - {title: "Rename Document node to RequiredDocument", ws: ws:b-kg}
+  - {title: "Store provenance on every edge", ws: ws:b-kg}
+  - {title: "Model amendments and effective dates", ws: ws:b-kg}
+  - {title: "Handle scanned PDFs with OCR", ws: ws:a-corpus}
+  - {title: "Use real constrained decoding for JSON", ws: ws:b-kg}
+  - {title: "Avoid benchmark circularity", ws: ws:e-qa}
+  - {title: "Add ablations beyond one baseline", ws: ws:f-eval}
+  - {title: "Add evidence recall for all systems", ws: ws:f-eval}
+  - {title: "Replace exact match with key-fact scoring", ws: ws:f-eval}
+  - {title: "Use a stronger local judge and state the exception", ws: ws:f-eval}
+  - {title: "Change the split to 30% dev, 70% test", ws: ws:e-qa}
+  - {title: "Add unanswerable questions", ws: ws:e-qa}
+  - {title: "Replace broken citation debris", ws: ws:h-paper}
+  - {title: "Verify every named related system", ws: ws:h-paper}
+  - {title: "Support or soften novelty claims", ws: ws:h-paper}
+  - {title: "Describe the agent design accurately", ws: ws:h-paper}
+  - {title: "Correct the claim that all documents are public", ws: ws:h-paper}

@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.env
+
+# Source documents are not committed: the manifest and hashes are.
+data/raw/**
+!data/raw/manifest.csv
+!data/raw/.gitkeep
+data/inbox/**
+!data/inbox/.gitkeep
+data/processed/**
+!data/processed/.gitkeep
+*.egg-info/
