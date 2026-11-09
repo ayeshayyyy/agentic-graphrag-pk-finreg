@@ -10,7 +10,7 @@
 - **Plan:** `PROJECT_PLAN.md`. **Backlog:** GitHub issues, defined in `.github/issues.yml`. **Phase 1 plan:** `docs/phase1_plan.md`
 - **Done:** plan, data contracts, scrapers (FBR, HBL, Meezan), manual import, CI, milestones, labels, 82 issues, **Phase 1 (page triage, OCR, cleaning, EDA, preprocessing, findings report)**
 - **Data:** all 26 manifest PDFs (21 BANK, 5 FBR, 192 MB) are restored in `data/raw/` and pass `--verify`. `data/inbox/` holds an identical copy (git-ignored; import skips it by sha256). Raw PDFs are never committed.
-- **Phase 1 work is on the local branch `phase1`, not yet pushed.** The user pushes it and opens the PR themselves (see "Waiting on the user").
+- **Phase 1 was merged into `main` as PR #83** (2026-11-09). The raw PDFs are on Kaggle: `ayeshayyyyyy/ds-project-dataset` (#12).
 - **Tests:** 45 passing locally, ruff clean
 - **Current milestone:** M0 Data flowing → WS-A parsing
 
@@ -23,7 +23,7 @@
 | Written insights | `reports/phase1_findings.md` (11 insights, limitations, implications) | Done |
 | Normalisation / scaling | `notebooks/03_preprocessing.ipynb`, `data/processed/doc_features.csv` | Done |
 | README (profile, cleaning, findings, notebook instructions) | `README.md` | Done |
-| Dataset links | `README.md` Data access | Placeholder `TODO(#12)` until the user shares the private link |
+| Dataset links | `README.md` Data access (Kaggle: ayeshayyyyyy/ds-project-dataset) | Done |
 | Notebooks + processed dataset | `notebooks/`, `data/processed/*.csv` | Done |
 | requirements.txt | `requirements.txt` | Done |
 
@@ -43,7 +43,7 @@
 **Inputs:** `data/processed/pages.jsonl` (`clean_text`, skip `low_quality` pages), `documents.csv` for `doc_type`.
 
 **Steps**
-1. Branch from `main` after the `phase1` PR is merged (or from `phase1` if it isn't yet).
+1. Branch from `main`.
 2. Statutes: detect section headings (`^\d+[A-Z]*\.`), sub-sections `(1)`, clauses `(a)`, and Schedule/Part headings. Gazette OCR text keeps this numbering, so the same rules should work on OCR pages; check on Finance Act 2025.
 3. Bank schedules: detect table header rows and product/section titles; keep header rows attached to their rows (needed by #16 and #17).
 4. Output units that map onto the `Chunk` contract in `src/contracts/models.py`, with page spans.
@@ -61,9 +61,10 @@ Phase 1 findings that shape this (see `reports/phase1_findings.md` section 6): p
 
 | Item | Blocks | Status |
 |---|---|---|
-| Push the `phase1` branch and open the PR (`git push -u origin phase1`, then `gh pr create --base main --head phase1 ...`) | Phase 1 on GitHub; posting the drafted comments on #14/#55/#60 (`reports/phase1_findings.md` section 7) | Not done |
+| Post the drafted comments on #14/#55/#60 (`reports/phase1_findings.md` section 7) | Nothing; record-keeping only | Optional |
+| Push the dataset-link commit on `phase1` and merge it (Phase 1 itself was merged as PR #83) | README dataset link on `main` | Not done |
 | CI workflow is at `ds_project/agentic-graphrag-pk-finreg-main/.github/workflows/ci.yml` in the remote repo, not at the repo root, so GitHub Actions probably doesn't run | "CI must pass before merging" | Not fixed; needs a decision on repo layout |
-| Share raw PDFs in a private location (#12), then replace `TODO(#12)` in README | Teammates getting the data; dataset link for Phase 1 | Not done |
+| Confirm the Kaggle dataset (#12) is **private** and shared with teammates; close #12 | FBR terms of use (no republishing) | Link added to README; privacy not checked by the agent |
 | Download SBP documents by hand (#7), per `docs/manual_download.md` | Corpus, most example questions | Not done, **highest priority** |
 | Download SECP documents by hand (#8) | Cross-regulatory questions | Not done |
 | Run `gh auth refresh -s project`, then `python scripts/sync_issues.py --repo ayeshayyyy/agentic-graphrag-pk-finreg --project "Agentic GraphRAG"` | Project board | Not done |
