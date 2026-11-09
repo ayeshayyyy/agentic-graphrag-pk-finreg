@@ -13,4 +13,9 @@ data/inbox/**
 !data/inbox/.gitkeep
 data/processed/**
 !data/processed/.gitkeep
+# Metadata-level outputs are committed. Page text (pages.jsonl, text/, ocr/) stays private.
+!data/processed/triage.csv
+!data/processed/documents.csv
+!data/processed/doc_features.csv
+!data/processed/doc_features_raw.csv
 *.egg-info/
