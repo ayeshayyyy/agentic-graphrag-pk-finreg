@@ -39,9 +39,9 @@ Raw PDFs are not in git. The record of every document is `data/raw/manifest.csv`
 
 ## Data access
 
-- **Raw PDFs:** Kaggle dataset [ayeshayyyyyy/ds-project-dataset](https://www.kaggle.com/datasets/ayeshayyyyyy/ds-project-dataset). Ask the repo owner for access if it is private. Download with the Kaggle CLI:
+- **Raw PDFs:** Kaggle dataset [ayeshayyyyyy/ds-dataset-p](https://www.kaggle.com/datasets/ayeshayyyyyy/ds-dataset-p). Ask the repo owner for access if it is private. Download with the Kaggle CLI:
   ```
-  kaggle datasets download -d ayeshayyyyyy/ds-project-dataset -p data/raw --unzip
+  kaggle datasets download -d ayeshayyyyyy/ds-dataset-p -p data/raw --unzip
   ```
 - Put the files in `data/raw/bank/` and `data/raw/fbr/` (paths as in `manifest.csv`) and check them with `python -m ingest.scrape --verify`.
 - Or re-collect the public sources with `python -m ingest.scrape --source all`. Files that changed upstream will fail the hash check.
