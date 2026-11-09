@@ -1,0 +1,27 @@
+doc_id,regulator,publisher,title,doc_type,version_date,year,acquired_via,page_count,scanned_pages,ocr_pages,needs_ocr_pages,empty_pages,boilerplate_lines_removed,raw_chars,clean_chars,clean_tokens,missing_fields,near_dup_max_sim,near_dup_of
+federal-1b611d31c667,FBR,Federal Board of Revenue,"Income Tax Ordinance, 2001 Amended upto 30.06.2026",ordinance,2026-06-30,2026,scraped,839,0,0,0,0,1431,1655925,1642401,481319,,0.03,
+federal-6748584fa32d,FBR,Federal Board of Revenue,"Income Tax Rules, 2002 Amended upto 15.09.2026",rules,2026-09-15,2026,scraped,1198,696,696,0,69,1857,1574539,1539794,573851,,0.011,
+federal-49ad283594c4,FBR,Federal Board of Revenue,Finance Act 2026,amending-act,,2026,scraped,256,179,179,0,0,292,316899,305114,106694,version_date,0.079,
+federal-a17a0c7d2082,FBR,Federal Board of Revenue,Finance Act 2025,amending-act,,2025,scraped,292,290,290,0,0,436,344696,331903,116074,version_date,0.079,
+federal-6b12faf0b1e9,FBR,Federal Board of Revenue,Finance Act 2024,amending-act,,2024,scraped,89,0,0,0,0,90,127405,123101,38245,version_date,0.03,
+hbl-614f617c3c2f,BANK,HBL,SOBC for July to December 2026 – English,schedule-of-charges,2026-H2,2026,scraped,35,0,0,0,0,101,103712,100654,31921,,0.778,
+hbl-81a66ceb2efc,BANK,HBL,Addendum to SOBC for January to June 2026 - HBL Premium - English,schedule-of-charges,2026-H1,2026,scraped,1,0,0,0,0,0,646,646,206,,0.444,
+hbl-5109930f9e0b,BANK,HBL,SOBC January to June 2026 - English,schedule-of-charges,2026-H1,2026,scraped,33,0,0,0,0,99,99820,96427,30452,,0.864,hbl-5a9a71393118
+hbl-28e4f6057e97,BANK,HBL,Addendum to SOBC for July to December 2025 updated-English,schedule-of-charges,2025-H2,2025,scraped,1,0,0,0,0,0,883,883,280,,0.449,
+hbl-db76a8337f91,BANK,HBL,Addendum to SOBC for July to December 2025-English,schedule-of-charges,2025-H2,2025,scraped,2,0,0,0,0,2,1737,1721,619,,0.67,
+hbl-f23fae2d5467,BANK,HBL,Addendum to SOBC for July to December 2025-HBL Premiun-English,schedule-of-charges,2025-H2,2025,scraped,1,0,0,0,0,1,1009,1001,308,,0.181,
+hbl-5a9a71393118,BANK,HBL,SOBC 2025 Jul Dec - English,schedule-of-charges,2025-H2,2025,scraped,32,0,0,0,0,96,97124,93802,29687,,0.876,hbl-d923fd60022c
+hbl-a7914b4547c3,BANK,HBL,P-INST-2025-38- Addendum to SOBC for January to June 2025 - HBL Digital Channels - English,schedule-of-charges,2025-H1,2025,scraped,1,0,0,0,0,1,1198,1190,329,,0.113,
+hbl-a9e79cb208b8,BANK,HBL,P-INST-2025-08- Encl. P-INST-2024-156 - SOBC for January to June 2025,schedule-of-charges,2025-H1,2025,scraped,2,0,0,0,0,3,2843,2823,860,,0.102,
+hbl-5f7ab0266142,BANK,HBL,P-INST-2025-08- Encl. P-INST-2024-156 - SOBC for January to June 2025,schedule-of-charges,2025-H1,2025,scraped,37,0,0,0,0,101,105890,103779,34856,,0.688,
+hbl-d923fd60022c,BANK,HBL,SOBC 2025 Jan-Jun - English,schedule-of-charges,2025-H1,2025,scraped,32,0,0,0,0,96,93907,90617,28791,,0.876,hbl-5a9a71393118
+hbl-7703e8b6bf8d,BANK,HBL,ISOBC for July to December 2026 – English,schedule-of-charges,2026-H2,2026,scraped,30,0,0,0,0,92,83434,80610,25916,,0.755,
+hbl-16583968dc18,BANK,HBL,Addendum to ISOBC for January to June 2026 - FED - English,schedule-of-charges,2026-H1,2026,scraped,1,0,0,0,0,0,1178,1178,390,,0.174,
+hbl-f08a93821ce6,BANK,HBL,Addendum to ISOBC for January to June 2026 - HBL Islamic Premium - English,schedule-of-charges,2026-H1,2026,scraped,1,0,0,0,0,0,715,715,227,,0.444,
+hbl-6dc243441d8d,BANK,HBL,ISOBC January to June 2026 - English,schedule-of-charges,2026-H1,2026,scraped,27,0,0,0,0,88,78172,75783,24344,,0.755,
+hbl-9e7347ee2e5d,BANK,HBL,Addendum to I-SOBC for July to December updated 2025-English,schedule-of-charges,2025-H2,2025,scraped,1,0,0,0,0,0,892,892,288,,0.449,
+hbl-b65f4183f3c3,BANK,HBL,Addendum to I-SOBC for July to December 2025-English,schedule-of-charges,2025-H2,2025,scraped,2,0,0,0,0,2,1788,1772,630,,0.67,
+hbl-4c88e8ad1a6d,BANK,HBL,ISOBC 2025 Jul Dec - English,schedule-of-charges,2025-H2,2025,scraped,26,0,0,0,0,87,73131,71549,23412,,0.666,
+hbl-78dd03f3c6ab,BANK,HBL,Addendum – Islamic Schedule of Bank Charges (ISOBC) for the period from 01.01.2025 to 30 .06.2025 - English,schedule-of-charges,2025,2025,scraped,4,0,0,0,0,6,6134,6058,1953,,0.047,
+hbl-e5894812516d,BANK,HBL,ISOBC 2025 - January to June - English,schedule-of-charges,2025-H1,2025,scraped,27,0,0,0,0,107,74296,71992,23644,,0.422,
+meezan-49f6a83ddc2d,BANK,Meezan Bank,Schedule of Charges Jan-Jun 2026,schedule-of-charges,2026-H1,2026,scraped,22,0,0,0,0,62,43862,38670,13992,,0.009,
