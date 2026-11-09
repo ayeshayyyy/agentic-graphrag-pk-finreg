@@ -9,11 +9,16 @@
 - **Repo:** https://github.com/ayeshayyyy/agentic-graphrag-pk-finreg (private, branch `main`)
 - **Plan:** `PROJECT_PLAN.md`. **Backlog:** GitHub issues, defined in `.github/issues.yml`
 - **Done:** plan, data contracts, scrapers (FBR, HBL, Meezan), manual import, CI, milestones, labels, 82 issues
-- **Data:** 26 verified PDFs in `data/raw/` (192 MB). They exist **only on this machine**, because raw PDFs are never committed. `data/raw/manifest.csv` is the record
+- **Data:** `data/raw/manifest.csv` has 26 document records (21 BANK, 5 FBR), but the PDFs are **not present in this workspace checkout**. All 26 manifest paths are currently missing. The prior 2026-11-05 handoff recorded 26 local PDFs (192 MB); restore them from the private source before parsing. Raw PDFs are never committed.
+- **Phase 1 readiness (checked 2026-11-09):** collection metadata, PDF signature/hash/duplicate checks, and source provenance are implemented. The current checkout has no raw PDFs, parsing/cleaning outputs, EDA notebooks, visualizations, or insights report. README coverage is incomplete for the academic checklist. Scaling is not applicable to the current document corpus.
 - **Tests:** 28 passing, CI green
 - **Current milestone:** M0 Data flowing, moving into WS-A parsing work
 
 ## Next task
+
+### Before Issue #14: Restore the corpus
+
+The current checkout has only the manifest, not the 26 referenced PDFs. Recover the files from the private data location or recollect the sources that allow automated access; keep blocked-source PDFs in `data/inbox/` until manual import. Then run `python -m ingest.scrape --verify`. Do not commit the PDFs.
 
 ### Issue #14: Page triage and OCR fallback
 
