@@ -10,7 +10,7 @@
 - **Plan:** `PROJECT_PLAN.md`. **Backlog:** GitHub issues, defined in `.github/issues.yml`. **Phase 1 plan:** `docs/phase1_plan.md`
 - **Done:** plan, data contracts, scrapers (FBR, HBL, Meezan), manual import, CI, milestones, labels, 82 issues, **Phase 1 (page triage, OCR, cleaning, EDA, preprocessing, findings report)**
 - **Data:** all 26 manifest PDFs (21 BANK, 5 FBR, 192 MB) are restored in `data/raw/` and pass `--verify`. `data/inbox/` holds an identical copy (git-ignored; import skips it by sha256). Raw PDFs are never committed.
-- **Phase 1 was merged into `main` as PR #83** (2026-11-09). The raw PDFs are on Kaggle: `ayeshayyyyyy/ds-project-dataset` (#12).
+- **Phase 1 was merged into `main` as PR #83** (2026-11-09). The raw PDFs are on Kaggle: `ayeshayyyyyy/ds-dataset-p` (#12).
 - **Tests:** 45 passing locally, ruff clean
 - **Current milestone:** M0 Data flowing → WS-A parsing
 
@@ -23,7 +23,7 @@
 | Written insights | `reports/phase1_findings.md` (11 insights, limitations, implications) | Done |
 | Normalisation / scaling | `notebooks/03_preprocessing.ipynb`, `data/processed/doc_features.csv` | Done |
 | README (profile, cleaning, findings, notebook instructions) | `README.md` | Done |
-| Dataset links | `README.md` Data access (Kaggle: ayeshayyyyyy/ds-project-dataset) | Done |
+| Dataset links | `README.md` Data access (Kaggle: ayeshayyyyyy/ds-dataset-p) | Done |
 | Notebooks + processed dataset | `notebooks/`, `data/processed/*.csv` | Done |
 | requirements.txt | `requirements.txt` | Done |
 
