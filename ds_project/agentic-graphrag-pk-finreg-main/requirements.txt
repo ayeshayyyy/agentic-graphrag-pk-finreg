@@ -1,0 +1,34 @@
+# Pinned direct dependencies (Python 3.11+). Mirrors pyproject.toml extras: core, ocr, eda, dev.
+#   pip install -r requirements.txt
+#   pip install -e .          # makes src/ importable (ingest, contracts)
+# OCR also needs the Tesseract binary: winget install UB-Mannheim.TesseractOCR
+
+# core: collection and PDF text
+requests==2.34.2
+beautifulsoup4==4.15.0
+lxml==6.1.3
+pydantic==2.14.3
+PyYAML==6.0.3
+pdfplumber==0.11.10
+pypdfium2==5.15.1
+
+# ocr
+pytesseract==0.3.13
+pillow==13.0.0
+
+# eda and preprocessing notebooks
+pandas==3.1.1
+numpy==2.5.4
+matplotlib==3.11.2
+seaborn==0.13.2
+scikit-learn==1.9.1
+tiktoken==0.14.0
+jupyter==1.1.1
+nbconvert==7.17.2
+nbformat==5.11.1
+ipykernel==7.4.0
+
+# dev
+pytest==9.2.0
+ruff==0.17.4
+fpdf2==2.9.0

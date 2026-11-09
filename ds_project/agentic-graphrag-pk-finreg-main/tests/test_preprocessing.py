@@ -171,3 +171,12 @@ def test_ocr_header_variants_share_a_family():
     for page in pages:
         text, removed = clean.strip_boilerplate(page, boilerplate)
         assert text.startswith("clause") and removed == 1
+
+
+def test_ocr_word_validity():
+    vocab = clean.build_vocabulary(["the income tax return shall be filed " * 2])
+    good = "the income tax return shall be filed " * 4
+    bad = "tne lncome tsx retum shali bc fiied qwx zzv " * 4
+    assert clean.word_validity(good, vocab) == 1.0
+    assert clean.word_validity(bad, vocab) < clean.OCR_MIN_VALID
+    assert clean.word_validity("too short", vocab) is None

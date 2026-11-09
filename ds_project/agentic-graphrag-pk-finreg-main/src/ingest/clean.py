@@ -22,7 +22,7 @@ import json
 import re
 import unicodedata
 from collections import Counter
-from collections.abc import Sequence
+from collections.abc import Iterable, Sequence
 from pathlib import Path
 
 PROCESSED = Path("data/processed")
@@ -192,6 +192,30 @@ def jaccard(a: set[int], b: set[int]) -> float:
     return len(a & b) / len(a | b)
 
 
+_WORD = re.compile(r"[a-z]{3,}")
+OCR_MIN_VALID = 0.6
+
+
+def build_vocabulary(texts: Iterable[str], min_count: int = 2) -> set[str]:
+    """Words (3+ letters, lowercased) seen at least min_count times in the texts."""
+    counts: Counter[str] = Counter()
+    for text in texts:
+        counts.update(_WORD.findall(text.lower()))
+    return {w for w, n in counts.items() if n >= min_count}
+
+
+def word_validity(text: str, vocabulary: set[str]) -> float | None:
+    """Share of a page's words that are in the vocabulary: an OCR quality score.
+
+    The vocabulary comes from the corpus's own text-layer pages, so legal and banking
+    terms count as valid. None when the page has fewer than 20 words.
+    """
+    words = _WORD.findall(text.lower())
+    if len(words) < 20:
+        return None
+    return sum(w in vocabulary for w in words) / len(words)
+
+
 # ---------------------------------------------------------------------------- caches
 
 
@@ -221,66 +245,87 @@ def main(argv: list[str] | None = None) -> int:
     manifest = Manifest(args.manifest)
     triage = {(r["doc_id"], int(r["page"])): r for r in read_triage(TRIAGE_PATH)}
     out_pages = args.out_dir / "pages.jsonl"
-    doc_rows, doc_shingles = [], {}
+    doc_rows, doc_shingles, all_pages = [], {}, []
+
+    for doc in manifest.rows:
+        raw_pages = load_text_cache(doc.doc_id)
+        sources, merged = [], []
+        for number, text in enumerate(raw_pages, start=1):
+            cls = triage[(doc.doc_id, number)]["class"]
+            ocr = load_ocr(doc.doc_id, number) if cls == "scanned" else None
+            if ocr is not None:
+                # OCR reads the whole image, printed header included, so it
+                # replaces the header-only text layer instead of adding to it.
+                sources.append("ocr")
+                merged.append(ocr)
+            else:
+                sources.append("needs_ocr" if cls == "scanned" else cls)
+                merged.append(text)
+        normalized = [collapse_whitespace(normalize_unicode(t)) for t in merged]
+        boilerplate = find_boilerplate(normalized)
+
+        removed_total = 0
+        for number, (raw, source) in enumerate(zip(merged, sources, strict=True), start=1):
+            clean, removed = clean_page(raw, boilerplate)
+            removed_total += removed
+            all_pages.append({
+                "doc_id": doc.doc_id, "page": number, "source": source,
+                "raw_chars": body_chars(raw), "clean_chars": body_chars(clean),
+                "tokens": count_tokens(clean), "boilerplate_removed": removed,
+                "ocr_valid_share": None, "low_quality": False,
+                "raw_text": raw, "clean_text": clean,
+            })
+        doc_rows.append({
+            "doc_id": doc.doc_id,
+            "regulator": doc.regulator,
+            "publisher": doc.publisher,
+            "title": doc.title,
+            "doc_type": normalize_doc_type(doc.doc_type),
+            "version_date": doc.version_date,
+            "acquired_via": doc.acquired_via,
+            "page_count": len(raw_pages),
+            "scanned_pages": sources.count("ocr") + sources.count("needs_ocr"),
+            "ocr_pages": sources.count("ocr"),
+            "needs_ocr_pages": sources.count("needs_ocr"),
+            "boilerplate_lines_removed": removed_total,
+            "raw_chars": sum(body_chars(t) for t in merged),
+            "missing_fields": ";".join(
+                f for f in ("version_date", "title", "source_url", "doc_type")
+                if not getattr(doc, f)
+            ),
+        })
+        print(f"{doc.doc_id}: {len(raw_pages)} pages, {removed_total} boilerplate lines")
+
+    # OCR quality: score OCR pages against the vocabulary of the text-layer pages.
+    vocabulary = build_vocabulary(p["clean_text"] for p in all_pages if p["source"] == "text")
+    for page in all_pages:
+        if page["source"] == "ocr":
+            share = word_validity(page["clean_text"], vocabulary)
+            page["ocr_valid_share"] = None if share is None else round(share, 3)
+            page["low_quality"] = share is None or share < OCR_MIN_VALID
 
     with out_pages.open("w", encoding="utf-8") as handle:
-        for doc in manifest.rows:
-            raw_pages = load_text_cache(doc.doc_id)
-            sources, merged = [], []
-            for number, text in enumerate(raw_pages, start=1):
-                cls = triage[(doc.doc_id, number)]["class"]
-                ocr = load_ocr(doc.doc_id, number) if cls == "scanned" else None
-                if ocr is not None:
-                    # OCR reads the whole image, printed header included, so it
-                    # replaces the header-only text layer instead of adding to it.
-                    sources.append("ocr")
-                    merged.append(ocr)
-                else:
-                    sources.append("needs_ocr" if cls == "scanned" else cls)
-                    merged.append(text)
-            normalized = [collapse_whitespace(normalize_unicode(t)) for t in merged]
-            boilerplate = find_boilerplate(normalized)
+        for page in all_pages:
+            handle.write(json.dumps(page, ensure_ascii=False) + "\n")
 
-            clean_pages, removed_total, empty = [], 0, 0
-            for number, (raw, source) in enumerate(zip(merged, sources, strict=True), start=1):
-                clean, removed = clean_page(raw, boilerplate)
-                removed_total += removed
-                if not clean.strip():
-                    empty += 1
-                clean_pages.append(clean)
-                handle.write(json.dumps({
-                    "doc_id": doc.doc_id, "page": number, "source": source,
-                    "raw_chars": body_chars(raw), "clean_chars": body_chars(clean),
-                    "tokens": count_tokens(clean), "boilerplate_removed": removed,
-                    "raw_text": raw, "clean_text": clean,
-                }, ensure_ascii=False) + "\n")
-
-            full = "\n".join(clean_pages)
-            doc_shingles[doc.doc_id] = shingles(full)
-            doc_rows.append({
-                "doc_id": doc.doc_id,
-                "regulator": doc.regulator,
-                "publisher": doc.publisher,
-                "title": doc.title,
-                "doc_type": normalize_doc_type(doc.doc_type),
-                "version_date": doc.version_date,
-                "year": guess_year(doc.version_date, doc.title, full),
-                "acquired_via": doc.acquired_via,
-                "page_count": len(raw_pages),
-                "scanned_pages": sources.count("ocr") + sources.count("needs_ocr"),
-                "ocr_pages": sources.count("ocr"),
-                "needs_ocr_pages": sources.count("needs_ocr"),
-                "empty_pages": empty,
-                "boilerplate_lines_removed": removed_total,
-                "raw_chars": sum(body_chars(t) for t in merged),
-                "clean_chars": body_chars(full),
-                "clean_tokens": count_tokens(full),
-                "missing_fields": ";".join(
-                    f for f in ("version_date", "title", "source_url", "doc_type")
-                    if not getattr(doc, f)
-                ),
-            })
-            print(f"{doc.doc_id}: {len(raw_pages)} pages, {removed_total} boilerplate lines")
+    by_doc: dict[str, list[dict]] = {}
+    for page in all_pages:
+        by_doc.setdefault(page["doc_id"], []).append(page)
+    for row in doc_rows:
+        pages = by_doc[row["doc_id"]]
+        usable = [p["clean_text"] for p in pages if not p["low_quality"]]
+        full = "\n".join(usable)
+        doc_shingles[row["doc_id"]] = shingles(full)
+        scores = [p["ocr_valid_share"] for p in pages if p["ocr_valid_share"] is not None]
+        row.update({
+            "year": guess_year(row["version_date"], row["title"], full),
+            "low_quality_ocr_pages": sum(p["low_quality"] for p in pages),
+            "ocr_mean_valid_share": round(sum(scores) / len(scores), 3) if scores else "",
+            "empty_pages": sum(not p["clean_text"].strip() for p in pages),
+            "usable_pages": len(usable),
+            "clean_chars": body_chars(full),
+            "clean_tokens": sum(p["tokens"] for p in pages if not p["low_quality"]),
+        })
 
     ids = list(doc_shingles)
     for row in doc_rows:
