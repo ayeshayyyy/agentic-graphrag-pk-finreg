@@ -1,0 +1,95 @@
+{
+  "run_id": "A4_seed_ollama-qwen2.5-1.5b",
+  "system": "A4",
+  "split": "seed",
+  "llm": "ollama:qwen2.5:1.5b",
+  "kg_path": ".\\data\\kg\\kg.json",
+  "git_commit": "cc97e8a",
+  "created_at": "2026-11-16T23:21:47",
+  "n_items": 20,
+  "config": {
+    "name": "A4",
+    "retrieval": "graph",
+    "vector_fallback": true,
+    "routing": true,
+    "use_metrics": true,
+    "kg_path": ".\\data\\kg\\kg.json",
+    "max_hops": 2,
+    "top_k": 8,
+    "budget": 1500,
+    "time_budget_s": 120.0,
+    "retrieval_only": false,
+    "llm_stats": {
+      "calls": 33,
+      "gen_seconds": 652.5754482746124,
+      "json_fail": 0
+    }
+  },
+  "metrics": {
+    "n": 20,
+    "n_answerable": 18,
+    "n_unanswerable": 2,
+    "key_fact_recall": 0.5463,
+    "kf_all": 0.5,
+    "evidence_recall": 0.7222,
+    "citation_support": 0.5286,
+    "citation_valid": 0.7,
+    "abstain_rate_answerable": 0.0556,
+    "abstain_rate_unanswerable": 0.5,
+    "latency_ms_p50": 34894,
+    "latency_ms_mean": 32959,
+    "by_type": {
+      "amendment": {
+        "n": 2,
+        "kf_all": 0.0,
+        "key_fact_recall": 0.0,
+        "evidence_recall": 0.5
+      },
+      "definition": {
+        "n": 1,
+        "kf_all": 0.0,
+        "key_fact_recall": 0.0,
+        "evidence_recall": 0.0
+      },
+      "exception": {
+        "n": 2,
+        "kf_all": 0.0,
+        "key_fact_recall": 0.4167,
+        "evidence_recall": 1.0
+      },
+      "fee_lookup": {
+        "n": 9,
+        "kf_all": 0.6667,
+        "key_fact_recall": 0.6667,
+        "evidence_recall": 0.6667
+      },
+      "provision_lookup": {
+        "n": 3,
+        "kf_all": 0.6667,
+        "key_fact_recall": 0.6667,
+        "evidence_recall": 1.0
+      },
+      "temporal_comparison": {
+        "n": 1,
+        "kf_all": 1.0,
+        "key_fact_recall": 1.0,
+        "evidence_recall": 1.0
+      }
+    },
+    "by_hops": {
+      "1": {
+        "n": 14,
+        "kf_all": 0.5714,
+        "key_fact_recall": 0.6071,
+        "evidence_recall": 0.7143
+      },
+      "2": {
+        "n": 4,
+        "kf_all": 0.25,
+        "key_fact_recall": 0.3333,
+        "evidence_recall": 0.75
+      }
+    }
+  },
+  "answers_path": "data/runs/A4_seed_ollama-qwen2.5-1.5b/answers.jsonl"
+}

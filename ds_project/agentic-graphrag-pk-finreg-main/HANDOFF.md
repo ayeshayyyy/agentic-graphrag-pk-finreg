@@ -49,7 +49,14 @@
 - **Seed, CPU generation (Ollama qwen2.5:1.5b)**, `data/runs/A0_seed_ollama-qwen2.5-1.5b/run.json`:
   A0 kf_all **0.389** (7/18), evidence recall 0.667, citation valid 0.55, citation support 0.50, abstained on
   0/2 unanswerable, p50 latency 36 s. By type: fee_lookup 3/9, provision 2/3, definition 1/1, exception 1/2,
-  amendment 0/2, temporal 0/1. **A4 was running at session end**; its run.json goes in the same place.
+  amendment 0/2, temporal 0/1.
+  **A4** (`data/runs/A4_seed_ollama-qwen2.5-1.5b/run.json`): kf_all **0.500** (9/18 — 10 "ok" items counting one
+  correct abstention), key-fact recall 0.546, evidence recall 0.722, citation valid 0.70, abstained on 1/2
+  unanswerable. By type: fee_lookup 6/9 (A0 3/9), temporal 1/1 (A0 0/1), definition 0/1 (A0 1/1),
+  exception 0/2 (A0 1/2), amendment 0/2 both.
+  **A0 vs A4:** +0.111 kf_all, bootstrap 95% CI [-0.167, 0.389], McNemar p = 0.69 (A4 wins 4, A0 wins 2):
+  **not significant on 18 items.** Direction: graph helps fee lookups (table metrics) and period comparison;
+  it loses the definition (graph linker misses s.2(37)) and exceptions. Amendment questions fail for both.
 - Main failure seen: the 1.5B model picks the wrong row from fee tables full of similar amounts (the value
   is a real fee from the cited block, so the validator can't catch it), and it never abstains on unanswerable
   questions. 20 items are far too few to conclude anything.
@@ -60,13 +67,9 @@ the prompt (now no example; the validator also checks that 60% of answer words o
 
 ## Next task
 
-1. **If `data/runs/A4_seed_ollama-qwen2.5-1.5b/run.json` is not committed:** finish the A4 seed run
-   (`python -m evaluation.evaluate --system A4 --split seed --llm ollama:qwen2.5:1.5b`, resumable, ~20 min left),
-   then `python -m evaluation.stats --a data/runs/A0_seed_ollama-qwen2.5-1.5b --b data/runs/A4_seed_ollama-qwen2.5-1.5b`,
-   `python scripts/cache_demo_answers.py data/runs/A4_seed_ollama-qwen2.5-1.5b`, record A0 vs A4 above, commit
-   `run.json` + `scores.jsonl` (force-add; `data/runs` contents are partly ignored), push to `done` (the user asked
-   for results there).
-2. Then handle whichever inputs have arrived, in the order of [When inputs arrive](#when-inputs-arrive).
+1. CPU seed runs for A0 and A4 are done and pushed to `done`; demo cache filled from A4
+   (`data/demo/cached_answers.jsonl`, git-ignored). Seed items are for smoke tests only: **don't tune on them.**
+2. Handle whichever inputs have arrived, in the order of [When inputs arrive](#when-inputs-arrive).
 3. Agent-side items open regardless of inputs: #10 Meezan dead links, #11 more bank adapters (product terms such
    as account opening and loan rescheduling, not only fees), #50/#51 related work with verified references and a
    novelty search log. If abstention on unanswerable items stays at 0 after the GPU seed run, add an
