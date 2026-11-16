@@ -111,8 +111,9 @@ def fuse(store: ChunkStore, ranked_chunks: list[tuple[str, float]], metrics: lis
 
 def build_user_prompt(question: str, ctx: Context) -> str:
     return (f"Question: {question}\n\nContext blocks:\n{ctx.render()}\n\nQuestion: {question}\n"
-            "Write the answer in your own sentence(s), each ending with the number of the block it comes "
-            "from, like this: \"<answer sentence> [block number].\"\nAnswer:")
+            "Write the answer as full sentence(s), each ending with the number of the block it comes from. "
+            "Example of the format (not of the content): \"The applicant must attach a copy of the "
+            "approval letter [3].\"\nAnswer:")
 
 
 def _norm_num(s: str) -> str:
