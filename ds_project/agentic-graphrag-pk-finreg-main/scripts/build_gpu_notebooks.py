@@ -6,7 +6,8 @@
 from nbgen import write_notebook
 
 PIP = """
-%pip install -q -U "bitsandbytes>=0.44" "accelerate>=1.0" "outlines>=1.0" "pydantic>=2.7" "sentence-transformers>=3" faiss-cpu rank_bm25 networkx langgraph
+# versions measured working on a Colab T4 by gpu/00_t4_spike.ipynb (docs/infra.md)
+%pip install -q "transformers==4.57.6" "accelerate==1.15.0" "bitsandbytes==0.50.2" "outlines==1.3.3" "pydantic>=2.7" "sentence-transformers>=3" faiss-cpu rank_bm25 networkx langgraph
 """
 
 SETUP = '''

@@ -1,0 +1,65 @@
+{
+  "platform": "colab",
+  "python": "3.13.16",
+  "gpu": "Tesla T4",
+  "gpu_total_gb": 15.64,
+  "bf16_supported": true,
+  "versions": {
+    "torch": "2.14.1+cu130",
+    "transformers": "4.57.6",
+    "accelerate": "1.15.0",
+    "bitsandbytes": "0.50.2",
+    "outlines": "1.3.3",
+    "pydantic": "2.14.2"
+  },
+  "models": {
+    "Qwen/Qwen2.5-1.5B-Instruct": {
+      "role": "generator",
+      "load_sec": 84.5,
+      "vram_after_load_gb": 1.16,
+      "tok_per_sec_batch1": 13.2,
+      "tok_per_sec_batch8": 114.4,
+      "peak_vram_gb": 1.54,
+      "json_prompt_only": {
+        "valid": 1,
+        "of": 4,
+        "sec_per_item": 3.65
+      },
+      "json_outlines": {
+        "api": "outlines>=1.0 from_transformers",
+        "valid": 4,
+        "of": 4,
+        "sec_per_item": 13.6,
+        "sample_output": [
+          "{\"triples\": [{\"subject\": \"Every employer paying salary to an employee\", \"relation\": \"GOVERNED_BY\", \"object\": \"tax law\", \"evidence\": \"every employer paying salary to an employee shall, at the time of payment, deduct tax from the amount paid at the employee's average rate of tax computed at the rates specified in Division I of Part I of the First Schedule.\"}]}",
+          "{\"triples\": [{\"subject\": \"minimum balance requirement\", \"relation\": \"APPLIES_TO\", \"object\": \"Rs. 25,000\", \"evidence\": \"Minimum balance requirement Rs. 25,000\"}, {\"subject\": \"fee for falling below minimum balance\", \"relation\": \"AMENDS\", \"object\": \"Rs. 150 per month\", \"evidence\": \"fee for falling below minimum balance Rs. 150 per month\"}, {\"subject\": \"customer\", \"relation\": \"REQUIRES_DOC\", \"object\":"
+        ]
+      },
+      "ok": true
+    },
+    "Qwen/Qwen2.5-3B-Instruct": {
+      "role": "generator",
+      "load_sec": 249.7,
+      "vram_after_load_gb": 2.06,
+      "tok_per_sec_batch1": 15.1,
+      "tok_per_sec_batch8": 101.4,
+      "peak_vram_gb": 2.33,
+      "json_prompt_only": {
+        "valid": 3,
+        "of": 4,
+        "sec_per_item": 9.51
+      },
+      "json_outlines": {
+        "api": "outlines>=1.0 from_transformers",
+        "valid": 4,
+        "of": 4,
+        "sec_per_item": 13.1,
+        "sample_output": [
+          "{\"triples\": [{\"subject\": \"employer\", \"relation\": \"APPLIES_TO\", \"object\": \"employee\", \"evidence\": \"Every employer paying salary to an employee\"}]}",
+          "{\"triples\": [{\"subject\": \"customer\", \"relation\": \"REQUIRES_DOC\", \"object\": \"a copy of a valid CNIC\", \"evidence\": \"The customer shall provide a copy of a valid CNIC\"}, {\"subject\": \"non-resident Pakistanis\", \"relation\": \"APPLIES_TO\", \"object\": \"Accounts\", \"evidence\": \"Accounts for non-resident Pakistanis require a NICOP\"}, {\"subject\": \"minimum balance requirement\", \"relation\": \"GOVERNED_BY\", \"object"
+        ]
+      },
+      "ok": true
+    }
+  }
+}
