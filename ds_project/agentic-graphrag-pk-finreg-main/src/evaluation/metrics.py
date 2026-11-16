@@ -84,6 +84,9 @@ def score_item(qa: dict, rec: dict) -> dict:
             out["citation_support"] = sup / len(cited)
     errors = [t for t in rec["answer"]["trace"] if t.get("step") == "validate" and t.get("unresolved")]
     out["citation_valid"] = float(not errors)
+    # citations attached by code (agents.answer.attribute) rather than written by the model
+    out["auto_cited"] = float(any(t.get("step") == "attribute" and not t.get("errors")
+                                  for t in rec["answer"]["trace"]))
     return out
 
 
@@ -99,7 +102,7 @@ def aggregate(rows: list[dict]) -> dict:
         "n": len(rows), "n_answerable": len(ans), "n_unanswerable": len(un),
         "key_fact_recall": mean("key_fact_recall"), "kf_all": mean("kf_all"),
         "evidence_recall": mean("evidence_recall"), "citation_support": mean("citation_support"),
-        "citation_valid": mean("citation_valid"),
+        "citation_valid": mean("citation_valid"), "auto_cited": mean("auto_cited"),
         "abstain_rate_answerable": round(sum(r["abstained"] for r in ans) / len(ans), 4) if ans else None,
         "abstain_rate_unanswerable": round(sum(r["abstained"] for r in un) / len(un), 4) if un else None,
         "latency_ms_p50": int(statistics.median(lat)) if lat else None,

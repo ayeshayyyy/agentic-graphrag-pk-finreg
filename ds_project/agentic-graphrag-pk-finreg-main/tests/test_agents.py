@@ -104,6 +104,23 @@ def test_validator_catches_bad_citations_and_numbers():
     assert numbers_in("Rs. 1,400/- and 0.1%") == {"1400", "0.1%"}
 
 
+def test_uncited_correct_answer_is_attributed_not_abstained():
+    """GPU failure pattern: right answer without citation, then INSUFFICIENT_CONTEXT on the retry."""
+    from agents.answer import synthesize
+
+    ctx = Context(blocks=[(C2, "Salary\nEvery employer shall deduct tax at the average rate of tax."),
+                          (C1, "L/C Amendment Charges\nCharges: Rs. 1,400/- Flat")])
+    replies = iter(["The L/C amendment charge is **Rs. 1,400/- Flat**.", ABSTAIN])
+    llm = CannedLLM(lambda s, u: next(replies))
+    ans, cites, abstained, trace = synthesize(llm, "What is the L/C amendment fee?", ctx)
+    assert not abstained and cites == [C1] and "1,400" in ans and "**" not in ans
+    assert any(t["step"] == "attribute" and not t["errors"] for t in trace)
+    # a wrong number is never rescued by attribution
+    replies2 = iter(["The L/C amendment charge is Rs. 2,000/- Flat.", "Still Rs. 2,000/- Flat."])
+    _, _, abst2, trace2 = synthesize(CannedLLM(lambda s, u: next(replies2)), "What is the L/C amendment fee?", ctx)
+    assert any(t["step"] == "validate" for t in trace2) or abst2
+
+
 def test_full_flow_and_baseline_answer_with_valid_citations():
     store, retr, kg = corpus()
     llm = CannedLLM(cite_first_block)

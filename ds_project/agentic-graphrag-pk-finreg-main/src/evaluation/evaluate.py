@@ -38,11 +38,16 @@ def load_split(split: str) -> list[QAItem]:
 
 
 def git_commit() -> str:
+    """Commit of the code that ran: git if available, else the GPU bundle's manifest (no .git in the bundle)."""
     try:
-        return subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, capture_output=True, text=True,
-                              check=False).stdout.strip()
+        sha = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, capture_output=True, text=True,
+                             check=False).stdout.strip()
     except OSError:
-        return ""
+        sha = ""
+    manifest = ROOT / "BUNDLE_MANIFEST.json"
+    if not sha and manifest.exists():
+        sha = "bundle:" + json.loads(manifest.read_text(encoding="utf-8")).get("git_commit", "")
+    return sha
 
 
 def context_blocks(ctx, store) -> list[dict]:

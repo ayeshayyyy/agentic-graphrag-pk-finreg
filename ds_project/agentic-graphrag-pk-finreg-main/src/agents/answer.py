@@ -149,6 +149,8 @@ def validate(answer: str, ctx: Context, question: str = "") -> list[str]:
     if bad:
         errors.append(f"citations not in context: {', '.join(sorted(set(bad)))}")
     cited_text = " ".join(ctx.text_of(c) for c in cites if c in ctx.ids())
+    if not cited_text:
+        return errors  # nothing to check numbers/grounding against: the citation problem is the error
     # numbers may come from the cited blocks or from the question itself ("section 149", "2025")
     allowed = numbers_in(cited_text) | numbers_in(question)
     stripped = CITE_RE.sub("", answer)
@@ -165,31 +167,94 @@ def validate(answer: str, ctx: Context, question: str = "") -> list[str]:
     return errors
 
 
+CITATION_ONLY_ERRORS = ("no citations", "block numbers not in the context", "citations not in context")
+
+
+def _clean(raw: str) -> str:
+    return re.sub(r"\*\*|__", "", raw).strip()
+
+
+def _only_citation_problems(errors: list[str]) -> bool:
+    return bool(errors) and all(e.startswith(CITATION_ONLY_ERRORS) for e in errors)
+
+
+def attribute(answer: str, ctx: Context, question: str = "") -> str:
+    """Post-hoc attribution: cite, for each uncited sentence, the block that best contains its numbers and words.
+
+    Deterministic code, used only when the model's answer is otherwise valid but uncited; the result still has
+    to pass ``validate`` (numbers and grounding are checked against the chosen block)."""
+    answer = LABEL_RE.sub("", answer)  # drop labels that point outside the context
+    # sentence ends, but not after abbreviations like "Rs." / "No." / "s."
+    sentences = re.split(r"(?<!Rs\.)(?<!rs\.)(?<!No\.)(?<!\bs\.)(?<=[.!?])\s+(?=[A-Z(])", answer.strip())
+    q_words = set(re.findall(r"[a-z]{4,}", question.lower()))
+    out = []
+    for s in sentences:
+        if CITE_RE.search(s) or len(re.findall(r"[A-Za-z]{2,}", s)) < 2:
+            out.append(s)
+            continue
+        nums = numbers_in(s)
+        words = {w for w in re.findall(r"[a-z]{4,}", s.lower()) if w not in GROUNDING_STOP} - q_words
+        best, best_score = None, 0.0
+        for cid, text in ctx.blocks:
+            low = text.lower()
+            score = 2.0 * len(nums & numbers_in(text)) + sum(w in low for w in words) / max(1, len(words))
+            if score > best_score:
+                best, best_score = cid, score
+        if best is None:
+            out.append(s)
+            continue
+        m = re.match(r"^(.*?)([.!?]?)$", s, re.DOTALL)
+        out.append(f"{m.group(1).rstrip()} [{best}]{m.group(2)}")
+    return " ".join(out)
+
+
 def synthesize(llm, question: str, ctx: Context, max_retries: int = 1, max_new_tokens: int = 300):
-    """Return (answer_text, citations, abstained, trace_steps)."""
+    """Return (answer_text, citations, abstained, trace_steps).
+
+    One LLM retry at most. If the only problem is missing/wrong citations, the retry asks the model to add block
+    numbers to its own answer (not to rewrite it); if that still fails, code attributes the citations
+    (``attribute``), recorded in the trace as an ``attribute`` step so metrics can report it separately."""
     trace = []
     if not ctx.blocks:
         return ABSTAIN, [], True, [{"step": "synthesize", "note": "empty context"}]
     user = build_user_prompt(question, ctx)
-    raw = llm.generate(SYSTEM_PROMPT, user, max_new_tokens=max_new_tokens).strip()
+    raw = _clean(llm.generate(SYSTEM_PROMPT, user, max_new_tokens=max_new_tokens))
     answer = ctx.to_ids(raw)
     errors = validate(answer, ctx, question)
     trace.append({"step": "synthesize", "attempt": 0, "errors": errors, "raw": raw[:400]})
+    first_answer, first_errors = answer, errors
     attempt = 0
     while errors and attempt < max_retries:
         attempt += 1
-        fix = (f"{user}\n\nYour previous answer had problems: {'; '.join(errors)}.\n"
-               f"Rewrite it using only the context, ending each sentence with a block number like [1], "
-               f"or reply {ABSTAIN}.")
-        raw = llm.generate(SYSTEM_PROMPT, fix, max_new_tokens=max_new_tokens).strip()
+        if _only_citation_problems(errors):
+            fix = (f"{user}\n\nYour answer was:\n{LABEL_RE.sub('', CITE_RE.sub('', raw)).strip()}\n\n"
+                   "Repeat this answer word for word, adding the number of the supporting block in square "
+                   "brackets at the end of each sentence.")
+        else:
+            fix = (f"{user}\n\nYour previous answer had problems: {'; '.join(errors)}.\n"
+                   f"Rewrite it using only the context, ending each sentence with a block number like [1], "
+                   f"or reply {ABSTAIN}.")
+        raw = _clean(llm.generate(SYSTEM_PROMPT, fix, max_new_tokens=max_new_tokens))
         answer = ctx.to_ids(raw)
         errors = validate(answer, ctx, question)
         trace.append({"step": "synthesize", "attempt": attempt, "errors": errors, "raw": raw[:400]})
+    retry_abstained = attempt > 0 and ABSTAIN in answer[:60]
+    if errors or (retry_abstained and _only_citation_problems(first_errors)):
+        # code fallback: cite an otherwise valid answer (the retry's, else the first one); a retry that
+        # gives up must not override a first answer whose only problem was the missing citation
+        for cand, cand_errors in ((answer, errors), (first_answer, first_errors)):
+            if ABSTAIN in cand[:60] or not _only_citation_problems(cand_errors):
+                continue
+            cited = attribute(cand, ctx, question)
+            cited_errors = validate(cited, ctx, question)
+            trace.append({"step": "attribute", "errors": cited_errors})
+            if not cited_errors:
+                answer, errors = cited, []
+                break
     abstained = ABSTAIN in answer[:60]
     if abstained:
         answer = ABSTAIN
     if errors and not abstained:
-        # keep the answer but drop citations that point outside the context
         trace.append({"step": "validate", "unresolved": errors})
     cites = [c for c in dict.fromkeys(CITE_RE.findall(answer)) if c in ctx.ids()]
     return answer, cites, abstained, trace

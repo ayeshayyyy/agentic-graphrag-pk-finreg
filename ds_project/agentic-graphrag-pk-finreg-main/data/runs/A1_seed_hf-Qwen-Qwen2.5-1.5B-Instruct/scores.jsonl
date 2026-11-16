@@ -1,0 +1,20 @@
+{"qa_id": "seed-001", "type": "fee_lookup", "hops": 1, "answerable": true, "abstained": true, "latency_ms": 5496, "key_fact_recall": 0.0, "kf_all": 0.0, "evidence_recall": 1.0, "citation_valid": 1.0}
+{"qa_id": "seed-002", "type": "fee_lookup", "hops": 1, "answerable": true, "abstained": false, "latency_ms": 3577, "key_fact_recall": 0.0, "kf_all": 0.0, "evidence_recall": 0.0, "citation_valid": 0.0}
+{"qa_id": "seed-003", "type": "fee_lookup", "hops": 1, "answerable": true, "abstained": true, "latency_ms": 2212, "key_fact_recall": 0.0, "kf_all": 0.0, "evidence_recall": 1.0, "citation_valid": 1.0}
+{"qa_id": "seed-004", "type": "exception", "hops": 2, "answerable": true, "abstained": true, "latency_ms": 10956, "key_fact_recall": 0.0, "kf_all": 0.0, "evidence_recall": 1.0, "citation_valid": 1.0}
+{"qa_id": "seed-005", "type": "fee_lookup", "hops": 1, "answerable": true, "abstained": true, "latency_ms": 2914, "key_fact_recall": 0.0, "kf_all": 0.0, "evidence_recall": 1.0, "citation_valid": 1.0}
+{"qa_id": "seed-006", "type": "fee_lookup", "hops": 1, "answerable": true, "abstained": false, "latency_ms": 2187, "key_fact_recall": 1.0, "kf_all": 1.0, "evidence_recall": 1.0, "citation_support": 1.0, "citation_valid": 1.0}
+{"qa_id": "seed-007", "type": "fee_lookup", "hops": 1, "answerable": true, "abstained": false, "latency_ms": 1960, "key_fact_recall": 1.0, "kf_all": 1.0, "evidence_recall": 1.0, "citation_support": 1.0, "citation_valid": 1.0}
+{"qa_id": "seed-008", "type": "fee_lookup", "hops": 1, "answerable": true, "abstained": false, "latency_ms": 1640, "key_fact_recall": 1.0, "kf_all": 1.0, "evidence_recall": 1.0, "citation_support": 1.0, "citation_valid": 1.0}
+{"qa_id": "seed-009", "type": "fee_lookup", "hops": 1, "answerable": true, "abstained": false, "latency_ms": 2791, "key_fact_recall": 1.0, "kf_all": 1.0, "evidence_recall": 1.0, "citation_support": 1.0, "citation_valid": 1.0}
+{"qa_id": "seed-010", "type": "temporal_comparison", "hops": 2, "answerable": true, "abstained": true, "latency_ms": 5260, "key_fact_recall": 0.0, "kf_all": 0.0, "evidence_recall": 0.0, "citation_valid": 1.0}
+{"qa_id": "seed-011", "type": "fee_lookup", "hops": 1, "answerable": true, "abstained": false, "latency_ms": 1251, "key_fact_recall": 0.0, "kf_all": 0.0, "evidence_recall": 0.0, "citation_support": 0.0, "citation_valid": 1.0}
+{"qa_id": "seed-012", "type": "provision_lookup", "hops": 1, "answerable": true, "abstained": false, "latency_ms": 13932, "key_fact_recall": 1.0, "kf_all": 1.0, "evidence_recall": 1.0, "citation_support": 1.0, "citation_valid": 1.0}
+{"qa_id": "seed-013", "type": "definition", "hops": 1, "answerable": true, "abstained": true, "latency_ms": 6712, "key_fact_recall": 0.0, "kf_all": 0.0, "evidence_recall": 1.0, "citation_valid": 1.0}
+{"qa_id": "seed-014", "type": "provision_lookup", "hops": 1, "answerable": true, "abstained": true, "latency_ms": 3600, "key_fact_recall": 0.0, "kf_all": 0.0, "evidence_recall": 1.0, "citation_valid": 1.0}
+{"qa_id": "seed-015", "type": "exception", "hops": 1, "answerable": true, "abstained": true, "latency_ms": 3664, "key_fact_recall": 0.0, "kf_all": 0.0, "evidence_recall": 1.0, "citation_valid": 1.0}
+{"qa_id": "seed-016", "type": "amendment", "hops": 2, "answerable": true, "abstained": true, "latency_ms": 4059, "key_fact_recall": 0.0, "kf_all": 0.0, "evidence_recall": 1.0, "citation_valid": 1.0}
+{"qa_id": "seed-017", "type": "amendment", "hops": 2, "answerable": true, "abstained": true, "latency_ms": 5044, "key_fact_recall": 0.0, "kf_all": 0.0, "evidence_recall": 1.0, "citation_valid": 1.0}
+{"qa_id": "seed-018", "type": "provision_lookup", "hops": 1, "answerable": true, "abstained": true, "latency_ms": 1913, "key_fact_recall": 0.0, "kf_all": 0.0, "evidence_recall": 1.0, "citation_valid": 1.0}
+{"qa_id": "seed-019", "type": "unanswerable_out_of_corpus", "hops": 0, "answerable": false, "abstained": true, "latency_ms": 3711, "citation_valid": 1.0}
+{"qa_id": "seed-020", "type": "unanswerable_out_of_corpus", "hops": 0, "answerable": false, "abstained": true, "latency_ms": 4399, "citation_valid": 1.0}

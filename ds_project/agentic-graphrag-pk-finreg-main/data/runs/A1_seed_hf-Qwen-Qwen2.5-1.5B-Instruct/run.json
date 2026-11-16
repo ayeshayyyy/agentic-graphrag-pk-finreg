@@ -1,0 +1,95 @@
+{
+  "run_id": "A1_seed_hf-Qwen-Qwen2.5-1.5B-Instruct",
+  "system": "A1",
+  "split": "seed",
+  "llm": "hf:Qwen/Qwen2.5-1.5B-Instruct",
+  "kg_path": "./data/kg/kg.json",
+  "git_commit": "",
+  "created_at": "2026-11-16T19:17:37",
+  "n_items": 20,
+  "config": {
+    "name": "A1",
+    "retrieval": "hybrid",
+    "vector_fallback": false,
+    "routing": true,
+    "use_metrics": true,
+    "kg_path": "./data/kg/kg.json",
+    "max_hops": 2,
+    "top_k": 8,
+    "budget": 1500,
+    "time_budget_s": 120.0,
+    "retrieval_only": false,
+    "llm_stats": {
+      "calls": 73,
+      "gen_seconds": 174.22108054161072,
+      "json_fail": 0
+    }
+  },
+  "metrics": {
+    "n": 20,
+    "n_answerable": 18,
+    "n_unanswerable": 2,
+    "key_fact_recall": 0.2778,
+    "kf_all": 0.2778,
+    "evidence_recall": 0.8333,
+    "citation_support": 0.8333,
+    "citation_valid": 0.95,
+    "abstain_rate_answerable": 0.6111,
+    "abstain_rate_unanswerable": 1.0,
+    "latency_ms_p50": 3632,
+    "latency_ms_mean": 4363,
+    "by_type": {
+      "amendment": {
+        "n": 2,
+        "kf_all": 0.0,
+        "key_fact_recall": 0.0,
+        "evidence_recall": 1.0
+      },
+      "definition": {
+        "n": 1,
+        "kf_all": 0.0,
+        "key_fact_recall": 0.0,
+        "evidence_recall": 1.0
+      },
+      "exception": {
+        "n": 2,
+        "kf_all": 0.0,
+        "key_fact_recall": 0.0,
+        "evidence_recall": 1.0
+      },
+      "fee_lookup": {
+        "n": 9,
+        "kf_all": 0.4444,
+        "key_fact_recall": 0.4444,
+        "evidence_recall": 0.7778
+      },
+      "provision_lookup": {
+        "n": 3,
+        "kf_all": 0.3333,
+        "key_fact_recall": 0.3333,
+        "evidence_recall": 1.0
+      },
+      "temporal_comparison": {
+        "n": 1,
+        "kf_all": 0.0,
+        "key_fact_recall": 0.0,
+        "evidence_recall": 0.0
+      }
+    },
+    "by_hops": {
+      "1": {
+        "n": 14,
+        "kf_all": 0.3571,
+        "key_fact_recall": 0.3571,
+        "evidence_recall": 0.8571
+      },
+      "2": {
+        "n": 4,
+        "kf_all": 0.0,
+        "key_fact_recall": 0.0,
+        "evidence_recall": 0.75
+      }
+    }
+  },
+  "answers_path": "data/runs/A1_seed_hf-Qwen-Qwen2.5-1.5B-Instruct/answers.jsonl"
+}
