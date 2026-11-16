@@ -4,8 +4,8 @@
   "split": "seed",
   "llm": "canned",
   "kg_path": ".\\data\\kg\\kg.json",
-  "git_commit": "cfbe426",
-  "created_at": "2026-11-16T22:00:54",
+  "git_commit": "db13786",
+  "created_at": "2026-11-16T22:53:33",
   "n_items": 20,
   "config": {
     "name": "A3",
