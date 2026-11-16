@@ -60,6 +60,20 @@
         ]
       },
       "ok": true
+    },
+    "ibm-granite/granite-3.1-8b-instruct": {
+      "role": "judge",
+      "load_sec": 1008.9,
+      "vram_after_load_gb": 4.55,
+      "tok_per_sec_batch1": 12.9,
+      "tok_per_sec_batch8": 61.7,
+      "peak_vram_gb": 5.57,
+      "ok": true
     }
+  },
+  "quota_notes": {
+    "weekly_gpu_hours": "",
+    "max_session_hours": "",
+    "notes": ""
   }
 }

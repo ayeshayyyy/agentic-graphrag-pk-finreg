@@ -17,11 +17,11 @@ Measured with `gpu/00_t4_spike.ipynb` on **Colab, Tesla T4 (15.6 GB)**, 2026-11-
 
 | | Qwen2.5-1.5B | Qwen2.5-3B | Granite 3.1 8B (judge) |
 |---|---:|---:|---|
-| load time (s, incl. download) | 84.5 | 249.7 | **not measured** (run ended before it) |
-| VRAM after load (GB) | 1.16 | 2.06 | — |
-| peak VRAM (GB) | 1.54 | 2.33 | — |
-| tok/s, batch 1 | 13.2 | 15.1 | — |
-| tok/s, batch 8 (aggregate) | 114.4 | 101.4 | — |
+| load time (s, incl. download) | 84.5 | 249.7 | 1,008.9 (~17 min, mostly the ~16 GB download) |
+| VRAM after load (GB) | 1.16 | 2.06 | 4.55 |
+| peak VRAM (GB) | 1.54 | 2.33 | 5.57 |
+| tok/s, batch 1 | 13.2 | 15.1 | 12.9 |
+| tok/s, batch 8 (aggregate) | 114.4 | 101.4 | 61.7 |
 | JSON valid, prompt only | 1/4 | 3/4 | — |
 | JSON valid, Outlines | 4/4 | 4/4 | — |
 | s/item, prompt only | 3.7 | 9.5 | — |
@@ -32,9 +32,11 @@ bitsandbytes 0.50.2, outlines 1.3.3, pydantic 2.14.2. These are pinned in the GP
 
 ### What this means
 
-- **Memory is not a constraint.** 1.5B and 3B use under 2.5 GB, so the 8B judge (~5.5 GB in 4-bit) should fit
-  next to the embedder. It still needs its own measurement (rerun the spike's model cell with only Granite, or
-  just run `gpu/03_judge.ipynb`, which records its own load).
+- **Memory is not a constraint.** 1.5B and 3B use under 2.5 GB; the Granite 8B judge peaks at 5.6 GB,
+  so it fits on the T4 next to the NLI cross-encoder. Its first load takes ~17 min (download); cache it on
+  Kaggle/Drive or expect that cost per fresh session.
+- **Judge time estimate:** a judge verdict is ~120 tokens; at ~13 tok/s one-by-one that is ~10 s per claim,
+  so ~25 s per answer (2-3 claims each) → a 100-question dev run takes ~40 min per system.
 - **Batching is the speed lever:** 8 prompts per forward pass give ~7-9x the tokens/s of batch 1.
 - **Constrained decoding is needed:** without it the 1.5B model produced valid JSON for 1 of 4 items, the 3B for
   3 of 4. With Outlines both were 4/4 at ~13 s/item.

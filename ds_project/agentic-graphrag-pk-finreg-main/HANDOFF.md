@@ -103,7 +103,7 @@ Every remaining step, in order. **U** = the user / teammates, **G** = a GPU note
 
 ### Stage A — finish M1 (walking skeleton)
 - [ ] A: A4 seed CPU run committed (Next task 1).
-- [x] G: job 1 `00_t4_spike` → `docs/infra.md` (#20). Granite 8B load is measured by job 4 instead.
+- [x] G: job 1 `00_t4_spike` → `docs/infra.md` (#20), incl. the Granite 8B judge (5.6 GB peak, ~17 min first download).
 - [ ] G: job 3 `02_answers` `SPLIT="seed"` (A0, A1, A4) → A records the first GPU RunRecords.
 - [ ] U: push/PR `done` → `main`; move CI to the repo root so it runs (layout decision); confirm Kaggle datasets are private.
 - **Done when:** a seed question gets a cited answer from the graph system and the baseline on GPU, both scored, shown in the demo.
@@ -158,7 +158,7 @@ Proposal-fix issues already resolved in code (close when the PR merges): #55 (ch
 | Download SECP documents by hand (#8) | cross-regulatory questions | Not done |
 | QA authoring (#36-#40) | dev/test, all results | **Slowest task**, not started |
 | Upload `dist/pkfinreg_bundle.zip` (latest, commit 393044a+) as a private Kaggle dataset | GPU jobs 2-5 | Not done |
-| GPU job 1 (T4 spike) | infra notes | **Done** 2026-11-16 (`docs/infra.md`); Granite 8B + quotas not measured |
+| GPU job 1 (T4 spike) | infra notes | **Done** 2026-11-16 (`docs/infra.md`), incl. Granite 8B; only quotas not filled in |
 | GPU job 2 (KG extraction, ~8 h with 3B, resumable), job 3 (seed answers) | LLM facts, M1 on GPU | Not done |
 | Annotate `data/kg/gold_template.jsonl` (#22) | bake-off scoring | Not done |
 | PR `done` → `main` | teammates, CI | branch pushed, no PR |
