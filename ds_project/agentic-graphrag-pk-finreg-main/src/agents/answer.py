@@ -18,17 +18,20 @@ from contracts.models import Chunk, MetricTuple
 from ingest.tokens import count_tokens
 from retrieval.index import ChunkStore
 
-CONTEXT_BUDGET = 2400  # tokens of evidence sent to the generator (same for every system)
+CONTEXT_BUDGET = 1500  # tokens of evidence sent to the generator (same for every system)
+MAX_BLOCKS = 6  # a 1.5B model reads a few blocks far better than many
 ABSTAIN = "INSUFFICIENT_CONTEXT"
 
 SYSTEM_PROMPT = f"""You answer questions about Pakistani financial regulation (FBR tax law, SBP/SECP rules, bank schedules of charges) using ONLY the numbered context blocks.
 Rules:
-- Every sentence that states a fact must end with the id of the block it comes from, in square brackets, e.g. [federal-1b611d31c667-c00042].
+- Write 1-4 sentences. End every sentence with the number of the block it comes from, e.g. "The fee is Rs. 500/- per cheque [2]."
 - Copy numbers, rates and fees exactly as written in the context.
-- If the context does not contain the answer, reply exactly: {ABSTAIN}
-- Be concise: at most 5 sentences."""
+- Only if no block answers the question, reply exactly: {ABSTAIN}"""
 
+# Small models can't reliably copy long chunk ids, so the prompt labels blocks [1], [2], ...; answers are
+# validated on those labels and stored with the labels replaced by chunk ids (CITE_RE matches those).
 CITE_RE = re.compile(r"\[([a-z]+-[0-9a-f]{12}-[cp]\d{5})\]")
+LABEL_RE = re.compile(r"\[(\d{1,2}(?:\s*[,;]\s*\d{1,2})*)\]")
 NUM_RE = re.compile(r"(?<![\w.])(?:rs\.?\s*|us\s?\$\s*|pkr\s*)?\d[\d,]*(?:\.\d+)?\s*%?", re.IGNORECASE)
 
 
@@ -40,7 +43,18 @@ class Context:
     tokens: int = 0
 
     def render(self) -> str:
-        return "\n\n".join(f"[{cid}]\n{text}" for cid, text in self.blocks)
+        return "\n\n".join(f"[{i}]\n{text}" for i, (_, text) in enumerate(self.blocks, 1))
+
+    def label_to_id(self, label: str) -> str | None:
+        i = int(label)
+        return self.blocks[i - 1][0] if 1 <= i <= len(self.blocks) else None
+
+    def to_ids(self, answer: str) -> str:
+        """Replace [2] / [1, 3] labels with [chunk_id] citations."""
+        def sub(m):
+            ids = [self.label_to_id(x) for x in re.split(r"\s*[,;]\s*", m.group(1))]
+            return "".join(f"[{c}]" for c in ids if c) or m.group(0)
+        return LABEL_RE.sub(sub, answer)
 
     def ids(self) -> set[str]:
         return {cid for cid, _ in self.blocks}
@@ -50,7 +64,8 @@ class Context:
 
 
 def fuse(store: ChunkStore, ranked_chunks: list[tuple[str, float]], metrics: list[MetricTuple] | None = None,
-         budget: int = CONTEXT_BUDGET, use_parents: bool = True, max_metrics: int = 25) -> Context:
+         budget: int = CONTEXT_BUDGET, use_parents: bool = True, max_metrics: int = 25,
+         max_blocks: int = MAX_BLOCKS) -> Context:
     ctx = Context()
     used_parents: set[str] = set()
     # metric lines first: they are short, exact and the thing fee questions need
@@ -70,6 +85,8 @@ def fuse(store: ChunkStore, ranked_chunks: list[tuple[str, float]], metrics: lis
         ctx.metrics.extend(ms)
         ctx.tokens += t
     for cid, _ in ranked_chunks:
+        if len(ctx.blocks) >= max_blocks:
+            break
         if cid not in store.by_id:
             continue
         child = store.by_id[cid]
@@ -93,7 +110,9 @@ def fuse(store: ChunkStore, ranked_chunks: list[tuple[str, float]], metrics: lis
 
 
 def build_user_prompt(question: str, ctx: Context) -> str:
-    return f"Context:\n{ctx.render()}\n\nQuestion: {question}\nAnswer (with [block id] citations):"
+    return (f"Question: {question}\n\nContext blocks:\n{ctx.render()}\n\nQuestion: {question}\n"
+            "Write the answer in your own sentence(s), each ending with the number of the block it comes "
+            "from, like this: \"<answer sentence> [block number].\"\nAnswer:")
 
 
 def _norm_num(s: str) -> str:
@@ -112,19 +131,24 @@ def numbers_in(text: str) -> set[str]:
     return out
 
 
-def validate(answer: str, ctx: Context) -> list[str]:
+def validate(answer: str, ctx: Context, question: str = "") -> list[str]:
     """Return a list of problems; empty means the answer passes."""
-    if answer.strip().startswith(ABSTAIN):
+    if ABSTAIN in answer[:60]:
         return []
     errors = []
     cites = CITE_RE.findall(answer)
+    if LABEL_RE.search(answer):
+        errors.append(f"block numbers not in the context: {', '.join(LABEL_RE.findall(answer))}")
     if not cites:
         errors.append("no citations")
+    elif len(re.findall(r"[A-Za-z]{2,}", CITE_RE.sub("", answer))) < 2:
+        errors.append("no answer text, only citations")
     bad = [c for c in cites if c not in ctx.ids()]
     if bad:
         errors.append(f"citations not in context: {', '.join(sorted(set(bad)))}")
     cited_text = " ".join(ctx.text_of(c) for c in cites if c in ctx.ids())
-    allowed = numbers_in(cited_text) | {n for n in numbers_in(ctx.render()) if len(n) <= 1}
+    # numbers may come from the cited blocks or from the question itself ("section 149", "2025")
+    allowed = numbers_in(cited_text) | numbers_in(question)
     stripped = CITE_RE.sub("", answer)
     missing = [n for n in numbers_in(stripped) if n not in allowed and not re.fullmatch(r"\d", n)]
     if missing:
@@ -138,18 +162,23 @@ def synthesize(llm, question: str, ctx: Context, max_retries: int = 1, max_new_t
     if not ctx.blocks:
         return ABSTAIN, [], True, [{"step": "synthesize", "note": "empty context"}]
     user = build_user_prompt(question, ctx)
-    answer = llm.generate(SYSTEM_PROMPT, user, max_new_tokens=max_new_tokens).strip()
-    errors = validate(answer, ctx)
-    trace.append({"step": "synthesize", "attempt": 0, "errors": errors})
+    raw = llm.generate(SYSTEM_PROMPT, user, max_new_tokens=max_new_tokens).strip()
+    answer = ctx.to_ids(raw)
+    errors = validate(answer, ctx, question)
+    trace.append({"step": "synthesize", "attempt": 0, "errors": errors, "raw": raw[:400]})
     attempt = 0
     while errors and attempt < max_retries:
         attempt += 1
         fix = (f"{user}\n\nYour previous answer had problems: {'; '.join(errors)}.\n"
-               f"Rewrite it using only the context, citing block ids exactly, or reply {ABSTAIN}.")
-        answer = llm.generate(SYSTEM_PROMPT, fix, max_new_tokens=max_new_tokens).strip()
-        errors = validate(answer, ctx)
-        trace.append({"step": "synthesize", "attempt": attempt, "errors": errors})
-    abstained = answer.startswith(ABSTAIN)
+               f"Rewrite it using only the context, ending each sentence with a block number like [1], "
+               f"or reply {ABSTAIN}.")
+        raw = llm.generate(SYSTEM_PROMPT, fix, max_new_tokens=max_new_tokens).strip()
+        answer = ctx.to_ids(raw)
+        errors = validate(answer, ctx, question)
+        trace.append({"step": "synthesize", "attempt": attempt, "errors": errors, "raw": raw[:400]})
+    abstained = ABSTAIN in answer[:60]
+    if abstained:
+        answer = ABSTAIN
     if errors and not abstained:
         # keep the answer but drop citations that point outside the context
         trace.append({"step": "validate", "unresolved": errors})
