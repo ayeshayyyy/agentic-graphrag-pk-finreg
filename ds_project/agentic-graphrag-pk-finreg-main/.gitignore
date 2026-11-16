@@ -19,3 +19,13 @@ data/processed/**
 !data/processed/doc_features.csv
 !data/processed/doc_features_raw.csv
 *.egg-info/
+
+# Derived data that contains document text (chunks, quotes, vectors): kept private, shipped via the GPU bundle.
+data/kg/*.json
+data/kg/*.jsonl
+data/index/
+dist/
+data/runs/**/answers*.jsonl
+reports/parse_run.log
+reports/kg_build.log
+notebooks/.ipynb_checkpoints/

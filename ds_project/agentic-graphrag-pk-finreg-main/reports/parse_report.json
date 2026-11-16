@@ -1,0 +1,515 @@
+{
+  "tokenizer": "BAAI/bge-small-en-v1.5",
+  "docs": {
+    "federal-1b611d31c667": {
+      "regulator": "FBR",
+      "units": 2801,
+      "unit_kinds": {
+        "preamble": 120,
+        "subsection": 1851,
+        "section": 155,
+        "footnote": 675
+      },
+      "sections": 799,
+      "parents": 1589,
+      "children": 2068,
+      "metrics": 0,
+      "child_tokens_max": 447,
+      "parent_tokens_max": 794,
+      "parent_tokens_median": 249,
+      "unit_tokens": 451204,
+      "page_tokens_cl100k": 481145,
+      "share_in_section": 0.627,
+      "share_structured": 1.0
+    },
+    "federal-6748584fa32d": {
+      "regulator": "FBR",
+      "units": 1536,
+      "unit_kinds": {
+        "preamble": 45,
+        "section": 283,
+        "subsection": 928,
+        "footnote": 280
+      },
+      "sections": 524,
+      "parents": 949,
+      "children": 1271,
+      "metrics": 0,
+      "child_tokens_max": 447,
+      "parent_tokens_max": 797,
+      "parent_tokens_median": 223,
+      "unit_tokens": 277384,
+      "page_tokens_cl100k": 284402,
+      "share_in_section": 0.658,
+      "share_structured": 1.0
+    },
+    "federal-49ad283594c4": {
+      "regulator": "FBR",
+      "units": 240,
+      "unit_kinds": {
+        "preamble": 4,
+        "subsection": 229,
+        "section": 7
+      },
+      "sections": 12,
+      "parents": 139,
+      "children": 271,
+      "metrics": 0,
+      "child_tokens_max": 443,
+      "parent_tokens_max": 793,
+      "parent_tokens_median": 716,
+      "unit_tokens": 84447,
+      "page_tokens_cl100k": 95294,
+      "share_in_section": 0.334,
+      "share_structured": 1.0
+    },
+    "federal-a17a0c7d2082": {
+      "regulator": "FBR",
+      "units": 247,
+      "unit_kinds": {
+        "preamble": 6,
+        "subsection": 229,
+        "section": 12
+      },
+      "sections": 19,
+      "parents": 147,
+      "children": 287,
+      "metrics": 0,
+      "child_tokens_max": 443,
+      "parent_tokens_max": 790,
+      "parent_tokens_median": 703,
+      "unit_tokens": 87061,
+      "page_tokens_cl100k": 96551,
+      "share_in_section": 0.62,
+      "share_structured": 1.0
+    },
+    "federal-6b12faf0b1e9": {
+      "regulator": "FBR",
+      "units": 241,
+      "unit_kinds": {
+        "preamble": 2,
+        "subsection": 228,
+        "section": 11
+      },
+      "sections": 14,
+      "parents": 63,
+      "children": 120,
+      "metrics": 0,
+      "child_tokens_max": 436,
+      "parent_tokens_max": 789,
+      "parent_tokens_median": 680,
+      "unit_tokens": 35058,
+      "page_tokens_cl100k": 38210,
+      "share_in_section": 0.994,
+      "share_structured": 1.0
+    },
+    "hbl-614f617c3c2f": {
+      "regulator": "BANK",
+      "units": 990,
+      "unit_kinds": {
+        "bank_row": 753,
+        "bank_note": 237
+      },
+      "sections": 244,
+      "parents": 248,
+      "children": 308,
+      "metrics": 1000,
+      "child_tokens_max": 447,
+      "parent_tokens_max": 787,
+      "parent_tokens_median": 121.0,
+      "unit_tokens": 50569,
+      "page_tokens_cl100k": 31903,
+      "share_in_section": 1.0,
+      "share_structured": 1.0
+    },
+    "hbl-81a66ceb2efc": {
+      "regulator": "BANK",
+      "units": 4,
+      "unit_kinds": {
+        "bank_note": 3,
+        "bank_row": 1
+      },
+      "sections": 1,
+      "parents": 1,
+      "children": 1,
+      "metrics": 1,
+      "child_tokens_max": 96,
+      "parent_tokens_max": 96,
+      "parent_tokens_median": 96,
+      "unit_tokens": 74,
+      "page_tokens_cl100k": 206,
+      "share_in_section": 1.0,
+      "share_structured": 1.0
+    },
+    "hbl-5109930f9e0b": {
+      "regulator": "BANK",
+      "units": 1041,
+      "unit_kinds": {
+        "bank_note": 299,
+        "bank_row": 742
+      },
+      "sections": 181,
+      "parents": 194,
+      "children": 278,
+      "metrics": 1099,
+      "child_tokens_max": 447,
+      "parent_tokens_max": 787,
+      "parent_tokens_median": 247.5,
+      "unit_tokens": 58391,
+      "page_tokens_cl100k": 30438,
+      "share_in_section": 0.999,
+      "share_structured": 0.999
+    },
+    "hbl-28e4f6057e97": {
+      "regulator": "BANK",
+      "units": 2,
+      "unit_kinds": {
+        "bank_row": 1,
+        "bank_note": 1
+      },
+      "sections": 1,
+      "parents": 1,
+      "children": 1,
+      "metrics": 1,
+      "child_tokens_max": 142,
+      "parent_tokens_max": 142,
+      "parent_tokens_median": 142,
+      "unit_tokens": 105,
+      "page_tokens_cl100k": 280,
+      "share_in_section": 1.0,
+      "share_structured": 1.0
+    },
+    "hbl-db76a8337f91": {
+      "regulator": "BANK",
+      "units": 17,
+      "unit_kinds": {
+        "bank_note": 7,
+        "bank_row": 10
+      },
+      "sections": 4,
+      "parents": 4,
+      "children": 4,
+      "metrics": 10,
+      "child_tokens_max": 355,
+      "parent_tokens_max": 355,
+      "parent_tokens_median": 240.5,
+      "unit_tokens": 733,
+      "page_tokens_cl100k": 619,
+      "share_in_section": 1.0,
+      "share_structured": 1.0
+    },
+    "hbl-f23fae2d5467": {
+      "regulator": "BANK",
+      "units": 5,
+      "unit_kinds": {
+        "bank_note": 4,
+        "bank_row": 1
+      },
+      "sections": 1,
+      "parents": 1,
+      "children": 1,
+      "metrics": 2,
+      "child_tokens_max": 140,
+      "parent_tokens_max": 140,
+      "parent_tokens_median": 140,
+      "unit_tokens": 116,
+      "page_tokens_cl100k": 308,
+      "share_in_section": 1.0,
+      "share_structured": 1.0
+    },
+    "hbl-5a9a71393118": {
+      "regulator": "BANK",
+      "units": 1023,
+      "unit_kinds": {
+        "bank_note": 289,
+        "bank_row": 734
+      },
+      "sections": 180,
+      "parents": 191,
+      "children": 268,
+      "metrics": 1085,
+      "child_tokens_max": 446,
+      "parent_tokens_max": 785,
+      "parent_tokens_median": 246,
+      "unit_tokens": 57371,
+      "page_tokens_cl100k": 29671,
+      "share_in_section": 0.999,
+      "share_structured": 0.999
+    },
+    "hbl-a7914b4547c3": {
+      "regulator": "BANK",
+      "units": 5,
+      "unit_kinds": {
+        "bank_note": 4,
+        "bank_row": 1
+      },
+      "sections": 1,
+      "parents": 1,
+      "children": 1,
+      "metrics": 1,
+      "child_tokens_max": 174,
+      "parent_tokens_max": 174,
+      "parent_tokens_median": 174,
+      "unit_tokens": 141,
+      "page_tokens_cl100k": 329,
+      "share_in_section": 1.0,
+      "share_structured": 1.0
+    },
+    "hbl-a9e79cb208b8": {
+      "regulator": "BANK",
+      "units": 14,
+      "unit_kinds": {
+        "bank_note": 7,
+        "bank_row": 7
+      },
+      "sections": 4,
+      "parents": 4,
+      "children": 5,
+      "metrics": 13,
+      "child_tokens_max": 354,
+      "parent_tokens_max": 472,
+      "parent_tokens_median": 282.5,
+      "unit_tokens": 891,
+      "page_tokens_cl100k": 860,
+      "share_in_section": 1.0,
+      "share_structured": 1.0
+    },
+    "hbl-5f7ab0266142": {
+      "regulator": "BANK",
+      "units": 1001,
+      "unit_kinds": {
+        "bank_note": 235,
+        "bank_row": 766
+      },
+      "sections": 189,
+      "parents": 206,
+      "children": 292,
+      "metrics": 1620,
+      "child_tokens_max": 447,
+      "parent_tokens_max": 785,
+      "parent_tokens_median": 267.0,
+      "unit_tokens": 60665,
+      "page_tokens_cl100k": 34835,
+      "share_in_section": 0.989,
+      "share_structured": 0.989
+    },
+    "hbl-d923fd60022c": {
+      "regulator": "BANK",
+      "units": 996,
+      "unit_kinds": {
+        "bank_note": 270,
+        "bank_row": 726
+      },
+      "sections": 177,
+      "parents": 187,
+      "children": 267,
+      "metrics": 1074,
+      "child_tokens_max": 447,
+      "parent_tokens_max": 789,
+      "parent_tokens_median": 247,
+      "unit_tokens": 56000,
+      "page_tokens_cl100k": 28775,
+      "share_in_section": 0.999,
+      "share_structured": 0.999
+    },
+    "hbl-7703e8b6bf8d": {
+      "regulator": "BANK",
+      "units": 858,
+      "unit_kinds": {
+        "bank_note": 179,
+        "bank_row": 679
+      },
+      "sections": 215,
+      "parents": 223,
+      "children": 268,
+      "metrics": 1036,
+      "child_tokens_max": 442,
+      "parent_tokens_max": 782,
+      "parent_tokens_median": 97,
+      "unit_tokens": 42512,
+      "page_tokens_cl100k": 25899,
+      "share_in_section": 0.999,
+      "share_structured": 0.999
+    },
+    "hbl-16583968dc18": {
+      "regulator": "BANK",
+      "units": 7,
+      "unit_kinds": {
+        "bank_note": 3,
+        "bank_row": 4
+      },
+      "sections": 4,
+      "parents": 4,
+      "children": 4,
+      "metrics": 6,
+      "child_tokens_max": 149,
+      "parent_tokens_max": 149,
+      "parent_tokens_median": 101.5,
+      "unit_tokens": 283,
+      "page_tokens_cl100k": 390,
+      "share_in_section": 1.0,
+      "share_structured": 1.0
+    },
+    "hbl-f08a93821ce6": {
+      "regulator": "BANK",
+      "units": 4,
+      "unit_kinds": {
+        "bank_note": 3,
+        "bank_row": 1
+      },
+      "sections": 1,
+      "parents": 1,
+      "children": 1,
+      "metrics": 1,
+      "child_tokens_max": 98,
+      "parent_tokens_max": 98,
+      "parent_tokens_median": 98,
+      "unit_tokens": 75,
+      "page_tokens_cl100k": 227,
+      "share_in_section": 1.0,
+      "share_structured": 1.0
+    },
+    "hbl-6dc243441d8d": {
+      "regulator": "BANK",
+      "units": 834,
+      "unit_kinds": {
+        "bank_row": 660,
+        "bank_note": 174
+      },
+      "sections": 142,
+      "parents": 157,
+      "children": 223,
+      "metrics": 1064,
+      "child_tokens_max": 441,
+      "parent_tokens_max": 786,
+      "parent_tokens_median": 223,
+      "unit_tokens": 47168,
+      "page_tokens_cl100k": 24328,
+      "share_in_section": 1.0,
+      "share_structured": 1.0
+    },
+    "hbl-9e7347ee2e5d": {
+      "regulator": "BANK",
+      "units": 2,
+      "unit_kinds": {
+        "bank_row": 1,
+        "bank_note": 1
+      },
+      "sections": 1,
+      "parents": 1,
+      "children": 1,
+      "metrics": 1,
+      "child_tokens_max": 116,
+      "parent_tokens_max": 116,
+      "parent_tokens_median": 116,
+      "unit_tokens": 90,
+      "page_tokens_cl100k": 288,
+      "share_in_section": 1.0,
+      "share_structured": 1.0
+    },
+    "hbl-b65f4183f3c3": {
+      "regulator": "BANK",
+      "units": 17,
+      "unit_kinds": {
+        "bank_note": 7,
+        "bank_row": 10
+      },
+      "sections": 4,
+      "parents": 4,
+      "children": 4,
+      "metrics": 10,
+      "child_tokens_max": 359,
+      "parent_tokens_max": 359,
+      "parent_tokens_median": 242.5,
+      "unit_tokens": 735,
+      "page_tokens_cl100k": 630,
+      "share_in_section": 1.0,
+      "share_structured": 1.0
+    },
+    "hbl-4c88e8ad1a6d": {
+      "regulator": "BANK",
+      "units": 831,
+      "unit_kinds": {
+        "bank_row": 677,
+        "bank_note": 154
+      },
+      "sections": 139,
+      "parents": 156,
+      "children": 218,
+      "metrics": 1068,
+      "child_tokens_max": 441,
+      "parent_tokens_max": 784,
+      "parent_tokens_median": 219.5,
+      "unit_tokens": 46345,
+      "page_tokens_cl100k": 23398,
+      "share_in_section": 1.0,
+      "share_structured": 1.0
+    },
+    "hbl-78dd03f3c6ab": {
+      "regulator": "BANK",
+      "units": 33,
+      "unit_kinds": {
+        "bank_note": 14,
+        "bank_row": 19
+      },
+      "sections": 15,
+      "parents": 16,
+      "children": 19,
+      "metrics": 27,
+      "child_tokens_max": 437,
+      "parent_tokens_max": 769,
+      "parent_tokens_median": 126.5,
+      "unit_tokens": 2409,
+      "page_tokens_cl100k": 1950,
+      "share_in_section": 1.0,
+      "share_structured": 1.0
+    },
+    "hbl-e5894812516d": {
+      "regulator": "BANK",
+      "units": 796,
+      "unit_kinds": {
+        "bank_row": 680,
+        "bank_note": 116
+      },
+      "sections": 128,
+      "parents": 144,
+      "children": 197,
+      "metrics": 1085,
+      "child_tokens_max": 443,
+      "parent_tokens_max": 786,
+      "parent_tokens_median": 210.5,
+      "unit_tokens": 43409,
+      "page_tokens_cl100k": 23629,
+      "share_in_section": 1.0,
+      "share_structured": 1.0
+    },
+    "meezan-49f6a83ddc2d": {
+      "regulator": "BANK",
+      "units": 279,
+      "unit_kinds": {
+        "bank_note": 21,
+        "bank_row": 258
+      },
+      "sections": 3,
+      "parents": 28,
+      "children": 55,
+      "metrics": 913,
+      "child_tokens_max": 437,
+      "parent_tokens_max": 785,
+      "parent_tokens_median": 733.5,
+      "unit_tokens": 17421,
+      "page_tokens_cl100k": 13981,
+      "share_in_section": 1.0,
+      "share_structured": 1.0
+    }
+  },
+  "totals": {
+    "units": 13824,
+    "parents": 4659,
+    "children": 6433,
+    "metrics": 11117,
+    "children_over_limit": 0,
+    "child_max": 450,
+    "parent_max": 800
+  }
+}
