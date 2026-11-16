@@ -28,6 +28,7 @@ Relation = Literal[
     "LIMIT_SET_TO",
     "AMENDS",
     "SUPERSEDES",
+    "PART_OF",  # structural: Provision -> Regulation, Product -> Regulation (docs/ontology.md)
 ]
 
 
@@ -125,6 +126,22 @@ class RetrievedContext(BaseModel):
     metrics: list[MetricTuple] = Field(default_factory=list)
     chunks: list[Chunk] = Field(default_factory=list)
     route_taken: str
+
+
+class RunRecord(BaseModel):
+    """One evaluation run (issue #41): every number in the paper traces to one of these."""
+
+    run_id: str
+    system: str
+    split: Literal["seed", "dev", "test"]
+    llm: str
+    kg_path: str = ""
+    git_commit: str = ""
+    created_at: str
+    n_items: int
+    config: dict[str, Any] = Field(default_factory=dict)
+    metrics: dict[str, Any] = Field(default_factory=dict)
+    answers_path: str = ""
 
 
 class Answer(BaseModel):
