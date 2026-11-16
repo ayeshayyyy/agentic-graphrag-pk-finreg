@@ -40,6 +40,9 @@ UNIT_RE = [
     (re.compile(r"\bUS\s?\$|\bUSD\b", re.IGNORECASE), "USD"),
     (re.compile(r"\bRs\.?|\bPKR\b|\bRupees\b", re.IGNORECASE), "PKR"),
 ]
+LETTER_HEADING = re.compile(r"^([A-Z])\s*(?:\(([ivx]+)\))?\s*[-–]\s*([A-Z].{2,80})$")
+ROMAN_HEADING = re.compile(r"^\((?:[ivx]+)\)\s+[A-Z].{3,80}$")
+TOP_BANNER = re.compile(r"\bBANKING\b|\bSCHEDULE OF\b|\bCHANNELS\b|\bPRESTIGE\b|\bPREMIUM\b|\bPREFERRED\b")
 FLAG_COL = re.compile(r"\bFED\b|^ST$|/\s?ST\b|\bApplicable\b", re.IGNORECASE)
 
 
@@ -87,6 +90,10 @@ def _split_row(cells: list[str]) -> tuple[list[tuple[int, str]], str, int, list[
             desc, desc_col = c, j
         else:
             values.append((j, c))
+    if markers and desc and not re.search(r"[A-Za-z]{2}", desc):
+        # "50 | 25,000 | ..." is a row of numbers (Meezan card limits), not item 50
+        values = sorted([*markers, (desc_col, desc), *values])
+        markers, desc, desc_col = [], "", -1
     return markers, desc, desc_col, values
 
 
@@ -163,7 +170,11 @@ class BankTableParser:
                         label = f"{markers[-1][1]}: {desc}"
                     self.state.set(lvl, label)
                 elif desc.isupper() and 7 < len(desc) < 90:
-                    self.state.set(0, desc)
+                    # top-level banners ("DOMESTIC BANKING") vs. upper-case sub-headings ("SIGHT BILLS")
+                    if 0 not in self.state.levels or TOP_BANNER.search(desc):
+                        self.state.set(0, desc)
+                    else:
+                        self.state.set(3, desc.title())
                 elif desc.lower().startswith("note") and self._last_row is not None:
                     self._note(page, desc)
                 elif len(desc) < 120 and desc.endswith(":"):
@@ -313,7 +324,17 @@ def parse_bank_pdf(pdf_path: str, doc_id: str, publisher: str, period: str,
                 ln = ln.strip()
                 if BOILER.match(ln):
                     continue
-                if ln.isupper() and 7 < len(ln) < 90 and re.search(r"[A-Z]{4}", ln):
+                m = LETTER_HEADING.match(ln)  # Meezan: "A - Import (i) Letter of Credit", "K - ADC Services"
+                if m:
+                    roman = f" ({m.group(2)})" if m.group(2) else ""
+                    p.state.set(1, f"{m.group(1)}{roman} {m.group(3).strip()}")
+                    continue
+                m = ROMAN_HEADING.match(ln)  # "(xvi) Processing, structuring and advisory"
+                if m and 1 in p.state.levels:
+                    p.state.set(3, ln)
+                    continue
+                if (ln.isupper() and 7 < len(ln) < 90 and re.search(r"[A-Z]{4}", ln)
+                        and (0 not in p.state.levels or TOP_BANNER.search(ln))):
                     p.state.set(0, ln)
             below = pg.filter(lambda o, top=top: o.get("object_type") != "char" or o["top"] > top)
             loose_below = "\n".join(

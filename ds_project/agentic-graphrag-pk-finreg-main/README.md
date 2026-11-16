@@ -58,6 +58,43 @@ python -m ingest.clean               # pages.jsonl + documents.csv
 
 Then run the notebooks in order: `01_data_cleaning` → `02_eda` → `03_preprocessing`. Every step caches its output, so reruns are fast.
 
+### Parsing, KG, index (CPU)
+
+```
+bash scripts/rebuild_all.sh          # all of the below, in order, then the GPU bundle
+python -m ingest.parse               # units / parent+child chunks / bank MetricTuples -> data/processed/
+python -m kg.build                   # rule KG (+ LLM facts from data/kg/llm_extractions.jsonl) -> data/kg/kg.json
+python -m retrieval.index build      # bge-small embeddings of child chunks -> data/index/
+```
+
+- Statutes are split into schedule / chapter / part > section > sub-section, with footnotes kept as amendment history. Bank schedules are read from the PDF tables, keeping the heading path and column header attached to every value. Reports: `reports/parse_report.json`, `reports/parse_accuracy.md`, `reports/metric_exactness.json`.
+- KG ontology: [docs/ontology.md](docs/ontology.md). Stats: `reports/kg_stats.json`.
+
+### Systems and evaluation
+
+```
+python -m evaluation.evaluate --system A4 --split seed --llm ollama:qwen2.5:1.5b   # CPU smoke test
+python -m evaluation.evaluate --system A0 --split dev --retrieval-only            # evidence recall, no LLM
+python -m evaluation.stats --a data/runs/A0_... --b data/runs/A4_...              # bootstrap CI + McNemar
+```
+
+A0 dense RAG · A1 BM25+dense · A2 graph only · A3 no table metrics · A4 full agentic GraphRAG · A5 no routing · A6 hand-corrected KG · A7 A4 with the 3B generator. All systems share chunks, generator, token budget, citation prompt and the `Answer` contract. Each run writes a `RunRecord` to `data/runs/<run_id>/run.json`.
+
+### GPU jobs
+
+Everything that runs an LLM is a Colab/Kaggle notebook in [gpu/](gpu/README.md), fed by a private bundle (`python scripts/make_gpu_bundle.py`).
+
+### Demo
+
+```
+python app/app.py --cached                       # no GPU: replays data/demo/cached_answers.jsonl
+python app/app.py --llm ollama:qwen2.5:1.5b      # live on CPU
+```
+
+### QA benchmark
+
+Authoring guide: [docs/qa_annotation_guide.md](docs/qa_annotation_guide.md). Tools: `scripts/qa_tools.py` (CSV import, quote check against the source text, Cohen's kappa, stratified locked dev/test split).
+
 ## Cleaning summary
 
 - **Page triage:** 1,827 text pages, 1,165 scanned (Finance Acts 2025/2026 and Income Tax Rules), 0 blank. Scans are found by body characters after header removal plus a rendered ink check.

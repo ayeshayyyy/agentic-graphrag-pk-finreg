@@ -14,7 +14,8 @@ import re
 from dataclasses import dataclass, field
 
 # Footnote markers like "4[" sit in front of inserted text: "4[(38A) ...", "1[7B. Tax on ...".
-_MARK = r"(?:\d{1,2}\s?\[\s*)*"
+# footnote markers ("4[") and an opening quote of inserted text ('"7E. Tax on deemed income.-')
+_MARK = r"[\"“]?(?:\d{1,2}\s?\[\s*)*[\"“]?"
 SECTION_RE = re.compile(
     rf"^{_MARK}(?P<num>\d{{1,3}}[A-Z]{{0,4}})[.;:]\s*(?P<title>[A-Z\"'][^\n]{{1,200}})$"
 )
@@ -26,7 +27,7 @@ SUBSECTION_RE = re.compile(rf"^{_MARK}\((?P<num>\d{{1,3}}[A-Z]{{0,4}})\)\s*")
 CLAUSE_RE = re.compile(rf"^{_MARK}\((?P<num>[a-z]{{1,4}}|[ivx]{{1,6}})\)\s*")
 # "CHAPTER III" on its own line, or the running header "Chapter I - Preliminary"
 CHAPTER_RE = re.compile(
-    r"^(?:CHAPTER\s+(?P<num>[IVXLC]+[A-Z]?)\b\.?\s*[-–—:]?\s*(?P<title>[^a-z]*)"
+    r"^(?:CHAPTER\s*[-–—]?\s*(?P<num>[IVXLC]+[A-Z]?)\b\.?\s*[-–—:]?\s*(?P<title>[^a-z]*)"
     r"|Chapter\s+(?P<num2>[IVXLC]+[A-Z]?)\s*[-–—]\s*(?P<title2>.+))$"
 )
 PART_RE = re.compile(r"^PART\s*[-–]?\s*(?P<num>[IVXLC]+[A-Z]?|\d+)\b\.?\s*[-–—:]?\s*(?P<title>[^a-z]*)$")
@@ -235,7 +236,9 @@ class StatuteParser:
                 self._pages.append(page)
                 return
         sec = match_section(line, nxt)
-        if sec and self.monotonic and not in_schedule:
+        if sec and self.monotonic and in_schedule:
+            sec = None  # numbered tariff lines in an amending act's schedules are not sections
+        if sec and self.monotonic:
             n = int(re.match(r"\d+", sec[0]).group(0))
             if self._last_num and not (self._last_num < n <= self._last_num + 3):
                 sec = None  # quoted section of the amended law, not a section of this act

@@ -29,3 +29,5 @@ data/runs/**/answers*.jsonl
 reports/parse_run.log
 reports/kg_build.log
 notebooks/.ipynb_checkpoints/
+data/runs/**/judge.jsonl
+data/demo/
