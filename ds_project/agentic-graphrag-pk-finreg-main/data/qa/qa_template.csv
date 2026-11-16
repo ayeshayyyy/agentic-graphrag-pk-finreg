@@ -1,0 +1,4 @@
+﻿qa_id,author,question,answer,key_facts,doc_id,page,quote,type,hops,answerable
+ay-001,ayesha,What does HBL charge to deliver a cheque book by courier under the July to December 2026 schedule?,Rs. 185/- flat.,Rs. 185,hbl-614f617c3c2f,20,Rs. 185/- Flat,fee_lookup,1,1
+ay-002,ayesha,Did the HBL L/C amendment charge change between the January-June and July-December 2026 schedules?,"No; both schedules set it at Rs. 1,400/- flat per transaction.","Rs. 1,400",hbl-5109930f9e0b || hbl-614f617c3c2f,2 || 4,"Rs. 1,400/- Flat per transaction || Rs. 1,400/- Flat per transaction",temporal_comparison,2,1
+ay-003,ayesha,What is the SBP limit on unsecured personal loans per borrower?,The corpus does not state this.,,,,,unanswerable_out_of_corpus,0,0

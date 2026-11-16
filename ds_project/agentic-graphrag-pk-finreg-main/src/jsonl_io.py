@@ -20,5 +20,6 @@ def read_jsonl(path: str | Path) -> list[dict]:
 
 
 def read_csv(path: str | Path) -> list[dict]:
-    with open(path, encoding="utf-8", newline="") as f:
+    # utf-8-sig: Excel and Google Sheets exports start with a BOM
+    with open(path, encoding="utf-8-sig", newline="") as f:
         return list(csv.DictReader(f))
