@@ -1,0 +1,88 @@
+{
+  "run_id": "A4_seed_canned_retrieval",
+  "system": "A4",
+  "split": "seed",
+  "llm": "canned",
+  "kg_path": ".\\data\\kg\\kg.json",
+  "git_commit": "cfbe426",
+  "created_at": "2026-11-16T22:01:38",
+  "n_items": 20,
+  "config": {
+    "name": "A4",
+    "retrieval": "graph",
+    "vector_fallback": true,
+    "routing": true,
+    "use_metrics": true,
+    "kg_path": ".\\data\\kg\\kg.json",
+    "max_hops": 2,
+    "top_k": 8,
+    "budget": 1500,
+    "time_budget_s": 120.0,
+    "retrieval_only": true,
+    "llm_stats": {
+      "calls": 0,
+      "gen_seconds": 0.0,
+      "json_fail": 0
+    }
+  },
+  "metrics": {
+    "n": 20,
+    "n_answerable": 18,
+    "evidence_recall": 0.7222,
+    "latency_ms_p50": 238,
+    "latency_ms_mean": 350,
+    "by_type": {
+      "amendment": {
+        "n": 2,
+        "kf_all": 0.0,
+        "key_fact_recall": 0.0,
+        "evidence_recall": 0.5
+      },
+      "definition": {
+        "n": 1,
+        "kf_all": 0.0,
+        "key_fact_recall": 0.0,
+        "evidence_recall": 0.0
+      },
+      "exception": {
+        "n": 2,
+        "kf_all": 0.0,
+        "key_fact_recall": 0.0,
+        "evidence_recall": 1.0
+      },
+      "fee_lookup": {
+        "n": 9,
+        "kf_all": 0.0,
+        "key_fact_recall": 0.0,
+        "evidence_recall": 0.6667
+      },
+      "provision_lookup": {
+        "n": 3,
+        "kf_all": 0.0,
+        "key_fact_recall": 0.0,
+        "evidence_recall": 1.0
+      },
+      "temporal_comparison": {
+        "n": 1,
+        "kf_all": 0.0,
+        "key_fact_recall": 0.0,
+        "evidence_recall": 1.0
+      }
+    },
+    "by_hops": {
+      "1": {
+        "n": 14,
+        "kf_all": 0.0,
+        "key_fact_recall": 0.0,
+        "evidence_recall": 0.7143
+      },
+      "2": {
+        "n": 4,
+        "kf_all": 0.0,
+        "key_fact_recall": 0.0,
+        "evidence_recall": 0.75
+      }
+    }
+  },
+  "answers_path": "data/runs/A4_seed_canned_retrieval/answers.jsonl"
+}

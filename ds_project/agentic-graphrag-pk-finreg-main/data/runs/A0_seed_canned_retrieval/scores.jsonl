@@ -1,0 +1,20 @@
+{"qa_id": "seed-001", "type": "fee_lookup", "hops": 1, "answerable": true, "abstained": false, "latency_ms": 33141, "key_fact_recall": 0.0, "kf_all": 0.0, "evidence_recall": 0.0, "citation_valid": 1.0}
+{"qa_id": "seed-002", "type": "fee_lookup", "hops": 1, "answerable": true, "abstained": false, "latency_ms": 52, "key_fact_recall": 0.0, "kf_all": 0.0, "evidence_recall": 0.0, "citation_valid": 1.0}
+{"qa_id": "seed-003", "type": "fee_lookup", "hops": 1, "answerable": true, "abstained": false, "latency_ms": 44, "key_fact_recall": 0.0, "kf_all": 0.0, "evidence_recall": 1.0, "citation_valid": 1.0}
+{"qa_id": "seed-004", "type": "exception", "hops": 2, "answerable": true, "abstained": false, "latency_ms": 135, "key_fact_recall": 0.0, "kf_all": 0.0, "evidence_recall": 1.0, "citation_valid": 1.0}
+{"qa_id": "seed-005", "type": "fee_lookup", "hops": 1, "answerable": true, "abstained": false, "latency_ms": 66, "key_fact_recall": 0.0, "kf_all": 0.0, "evidence_recall": 1.0, "citation_valid": 1.0}
+{"qa_id": "seed-006", "type": "fee_lookup", "hops": 1, "answerable": true, "abstained": false, "latency_ms": 50, "key_fact_recall": 0.0, "kf_all": 0.0, "evidence_recall": 1.0, "citation_valid": 1.0}
+{"qa_id": "seed-007", "type": "fee_lookup", "hops": 1, "answerable": true, "abstained": false, "latency_ms": 42, "key_fact_recall": 0.0, "kf_all": 0.0, "evidence_recall": 1.0, "citation_valid": 1.0}
+{"qa_id": "seed-008", "type": "fee_lookup", "hops": 1, "answerable": true, "abstained": false, "latency_ms": 72, "key_fact_recall": 0.0, "kf_all": 0.0, "evidence_recall": 1.0, "citation_valid": 1.0}
+{"qa_id": "seed-009", "type": "fee_lookup", "hops": 1, "answerable": true, "abstained": false, "latency_ms": 60, "key_fact_recall": 0.0, "kf_all": 0.0, "evidence_recall": 0.0, "citation_valid": 1.0}
+{"qa_id": "seed-010", "type": "temporal_comparison", "hops": 2, "answerable": true, "abstained": false, "latency_ms": 71, "key_fact_recall": 0.0, "kf_all": 0.0, "evidence_recall": 0.0, "citation_valid": 1.0}
+{"qa_id": "seed-011", "type": "fee_lookup", "hops": 1, "answerable": true, "abstained": false, "latency_ms": 61, "key_fact_recall": 0.0, "kf_all": 0.0, "evidence_recall": 0.0, "citation_valid": 1.0}
+{"qa_id": "seed-012", "type": "provision_lookup", "hops": 1, "answerable": true, "abstained": false, "latency_ms": 51, "key_fact_recall": 0.0, "kf_all": 0.0, "evidence_recall": 1.0, "citation_valid": 1.0}
+{"qa_id": "seed-013", "type": "definition", "hops": 1, "answerable": true, "abstained": false, "latency_ms": 49, "key_fact_recall": 0.0, "kf_all": 0.0, "evidence_recall": 1.0, "citation_valid": 1.0}
+{"qa_id": "seed-014", "type": "provision_lookup", "hops": 1, "answerable": true, "abstained": false, "latency_ms": 54, "key_fact_recall": 0.0, "kf_all": 0.0, "evidence_recall": 1.0, "citation_valid": 1.0}
+{"qa_id": "seed-015", "type": "exception", "hops": 1, "answerable": true, "abstained": false, "latency_ms": 54, "key_fact_recall": 0.0, "kf_all": 0.0, "evidence_recall": 1.0, "citation_valid": 1.0}
+{"qa_id": "seed-016", "type": "amendment", "hops": 2, "answerable": true, "abstained": false, "latency_ms": 42, "key_fact_recall": 0.0, "kf_all": 0.0, "evidence_recall": 1.0, "citation_valid": 1.0}
+{"qa_id": "seed-017", "type": "amendment", "hops": 2, "answerable": true, "abstained": false, "latency_ms": 60, "key_fact_recall": 0.0, "kf_all": 0.0, "evidence_recall": 0.0, "citation_valid": 1.0}
+{"qa_id": "seed-018", "type": "provision_lookup", "hops": 1, "answerable": true, "abstained": false, "latency_ms": 61, "key_fact_recall": 0.0, "kf_all": 0.0, "evidence_recall": 1.0, "citation_valid": 1.0}
+{"qa_id": "seed-019", "type": "unanswerable_out_of_corpus", "hops": 0, "answerable": false, "abstained": false, "latency_ms": 72, "citation_valid": 1.0}
+{"qa_id": "seed-020", "type": "unanswerable_out_of_corpus", "hops": 0, "answerable": false, "abstained": false, "latency_ms": 47, "citation_valid": 1.0}
