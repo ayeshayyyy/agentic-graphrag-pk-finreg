@@ -30,6 +30,8 @@ Rules:
 
 # Small models can't reliably copy long chunk ids, so the prompt labels blocks [1], [2], ...; answers are
 # validated on those labels and stored with the labels replaced by chunk ids (CITE_RE matches those).
+GROUNDING_MIN = 0.6
+GROUNDING_STOP = frozenset(["this", "that", "these", "those", "with", "from", "which", "where", "when", "what", "will", "shall", "must", "also", "have", "been", "there", "their", "they", "them", "than", "then", "into", "upon", "such", "each", "other", "only", "under", "above", "below", "about", "would", "could", "should", "does", "according", "states", "stated", "provides", "provided", "block", "blocks", "context"])
 CITE_RE = re.compile(r"\[([a-z]+-[0-9a-f]{12}-[cp]\d{5})\]")
 LABEL_RE = re.compile(r"\[(\d{1,2}(?:\s*[,;]\s*\d{1,2})*)\]")
 NUM_RE = re.compile(r"(?<![\w.])(?:rs\.?\s*|us\s?\$\s*|pkr\s*)?\d[\d,]*(?:\.\d+)?\s*%?", re.IGNORECASE)
@@ -111,9 +113,8 @@ def fuse(store: ChunkStore, ranked_chunks: list[tuple[str, float]], metrics: lis
 
 def build_user_prompt(question: str, ctx: Context) -> str:
     return (f"Question: {question}\n\nContext blocks:\n{ctx.render()}\n\nQuestion: {question}\n"
-            "Write the answer as full sentence(s), each ending with the number of the block it comes from. "
-            "Example of the format (not of the content): \"The applicant must attach a copy of the "
-            "approval letter [3].\"\nAnswer:")
+            "Answer the question in full sentence(s) using facts from the blocks above. Put the block "
+            "number in square brackets at the end of each sentence.\nAnswer:")
 
 
 def _norm_num(s: str) -> str:
@@ -154,6 +155,13 @@ def validate(answer: str, ctx: Context, question: str = "") -> list[str]:
     missing = [n for n in numbers_in(stripped) if n not in allowed and not re.fullmatch(r"\d", n)]
     if missing:
         errors.append(f"numbers not found in the cited blocks: {', '.join(sorted(missing)[:8])}")
+    # grounding: most content words must come from the cited blocks or the question
+    words = [w for w in re.findall(r"[a-z]{4,}", stripped.lower()) if w not in GROUNDING_STOP]
+    if cites and words:
+        source = set(re.findall(r"[a-z]{4,}", (cited_text + " " + question).lower()))
+        share = sum(w in source for w in words) / len(words)
+        if share < GROUNDING_MIN:
+            errors.append(f"answer not supported by the cited blocks ({share:.0%} of its words found there)")
     return errors
 
 

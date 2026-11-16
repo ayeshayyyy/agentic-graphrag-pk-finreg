@@ -95,6 +95,12 @@ def test_validator_catches_bad_citations_and_numbers():
     assert any("not in context" in e for e in validate("It is Rs. 1,400 [hbl-614f617c3c2f-c00099].", ctx))
     assert any("numbers" in e for e in validate(f"It is Rs. 2,000 [{C1}].", ctx))
     assert validate(ABSTAIN, ctx) == []
+    # a copied format example: cites a real block, no numbers, but nothing in it comes from the block
+    copied = f"The applicant must attach a copy of the approval letter [{C1}]."
+    assert any("not supported" in e for e in validate(copied, ctx, "What is the L/C amendment fee?"))
+    assert validate(f"The L/C amendment charges are Rs. 1,400/- flat [{C1}].",
+                    Context(blocks=[(C1, "L/C Amendment Charges\nCharges: Rs. 1,400/- Flat")]),
+                    "What is the L/C amendment fee?") == []
     assert numbers_in("Rs. 1,400/- and 0.1%") == {"1400", "0.1%"}
 
 
