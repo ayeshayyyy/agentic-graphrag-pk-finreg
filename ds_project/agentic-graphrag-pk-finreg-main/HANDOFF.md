@@ -9,15 +9,15 @@
 
 - **Repo:** https://github.com/ayeshayyyy/agentic-graphrag-pk-finreg (private).
   - `main`: Phase 1 (cleaning, EDA, preprocessing; PRs #83-#86).
-  - `done` is pushed; current branch is `stage3-complete`, tracking `origin/done`; latest project commit before
-    this handoff refresh was `823ea65`.
+  - `done` is pushed; current branch is `stage3-complete`. Latest pushed project commit is `06d76a3`
+    (expanded SBP corpus/parser and metadata refresh).
     No PR from `done` to `main` is recorded.
 - **Plan:** `PROJECT_PLAN.md`. **Backlog:** GitHub issues (`.github/issues.yml`).
 - **Project stage:** the core pipeline, systems, evaluation, demo, and GPU notebooks are implemented. The T4
   spike and seed GPU answer run have been executed. Completion still requires validating the expanded corpus,
   KG extraction, human annotation/QA, full dev/test experiments, licensing decisions, paper results, and release.
 - **Expanded corpus work:** SBP parsing, its regression tests, the 42-document metadata, refreshed notebooks and
-  local parse/KG reports are being committed with this handoff. SBP/parser tests passed (10); full suite passed
+  local parse/KG reports were committed and pushed to `done`. SBP/parser tests passed (10); full suite passed
   (69); Ruff passed on 2026-11-17.
 
 | Area | Code | Status |
