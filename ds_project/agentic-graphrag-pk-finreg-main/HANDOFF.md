@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-11-16. Update this file at the end of each work session.
+**Last updated:** 2026-11-17. Update this file at the end of each work session.
 
 **When the user says "continue", start at [Next task](#next-task) without asking what to do.** Check
 [Waiting on the user](#waiting-on-the-user) first, but don't stop for it unless the task needs that item.
@@ -9,19 +9,23 @@
 
 - **Repo:** https://github.com/ayeshayyyy/agentic-graphrag-pk-finreg (private).
   - `main`: Phase 1 (cleaning, EDA, preprocessing; PRs #83-#86).
-  - **`done`** (pushed 2026-11-16 at the user's request): everything built so far. Local `stage3-complete` = `done`.
-    No PR opened yet.
+  - `done` is pushed; current branch is `stage3-complete`, tracking `origin/done`; latest project commit before
+    this handoff refresh was `823ea65`.
+    No PR from `done` to `main` is recorded.
 - **Plan:** `PROJECT_PLAN.md`. **Backlog:** GitHub issues (`.github/issues.yml`).
-- **All code for Stages 3-9 is written and tested.** What is left to finish the project is GPU runs, human work
-  (documents, annotation, QA, ratings), and the experiments/paper that use their outputs. See
-  [Roadmap to the end](#roadmap-to-the-end).
+- **Project stage:** the core pipeline, systems, evaluation, demo, and GPU notebooks are implemented. The T4
+  spike and seed GPU answer run have been executed. Completion still requires validating the expanded corpus,
+  KG extraction, human annotation/QA, full dev/test experiments, licensing decisions, paper results, and release.
+- **Current worktree:** several project files are modified and SBP parser code/tests and run summaries are
+  untracked. Do not overwrite or discard them. See the Git rule below for the exact current file list and the
+  unrelated files outside this project that must not be staged.
 
 | Area | Code | Status |
 |---|---|---|
 | Parsing #15, tables #16, chunking #17 | `src/ingest/{structure,bank_tables,chunk,parse,tokens}.py` | **Done, measured** |
 | KG ontology #21 | `docs/ontology.md` | **Done** |
 | Rule KG #23, canonicalisation #26, build #27 | `src/kg/{rules,aliases,build,graph}.py` | **Done**; LLM facts merge when GPU job 2 returns |
-| LLM extraction #24, bake-off #25 | `src/kg/llm_extract.py`, `gpu/01_kg_extraction.ipynb` | Code done; **GPU run pending** |
+| LLM extraction #24, bake-off #25 | `src/kg/llm_extract.py`, `gpu/01_kg_extraction.ipynb` | Code/notebook done; **GPU extraction pending** |
 | Gold extraction set #22 | `data/kg/gold_template.jsonl` (30 chunks; ids in `gold_sample_ids.txt`) | **Annotation pending** |
 | Retrieval (FAISS, BM25, hybrid) | `src/retrieval/index.py` | **Done** |
 | Agents #28-#33 | `src/agents/{query,traverse,answer,flow}.py` (LangGraph) | **Done** |
@@ -30,12 +34,32 @@
 | Judge #43 | `src/evaluation/judge.py`, `gpu/03_judge.ipynb` | Code done; **GPU run pending** |
 | Demo #47-#49 | `app/app.py`, `gpu/04_demo.ipynb` | **Done** (cached + live); cache filled after GPU job 3 |
 | Seed slice #19 | `data/seed/qa_seed.jsonl` (20 items, quotes verified) | **Done** |
-| T4 spike #20 | `gpu/00_t4_spike.ipynb`, `docs/infra.md` | **GPU run pending** |
-| QA tooling #36-#40 | `docs/qa_annotation_guide.md`, `scripts/qa_tools.py` | Tooling done; **authoring pending** |
+| T4 spike #20 | `gpu/00_t4_spike.ipynb`, `docs/infra.md` | **Done and measured**; quotas still need recording |
+| QA tooling #36-#40 | `docs/qa_annotation_guide.md`, `scripts/qa_tools.py`, `data/qa/qa_template.csv` | Tools/templates done; **authoring pending** |
 | Paper #50-#54 | `paper/draft.md` | Dataset/method drafted; related work, results, limitations to write |
-| Corpus list #13 | `docs/corpus.md` | Draft; SBP/SECP slots open |
+| Corpus list #13 | `docs/corpus.md` | Expanded draft; SBP/SECP present, source URLs and final curation need review |
 
-**Tests:** 64 passing, ruff clean (`src tests scripts app`).
+### Current corpus and working-copy state
+
+- The local manifest and processed metadata now contain **42 documents**: 21 BANK, 5 FBR, 14 SBP, 2 SECP.
+  SBP/SECP PDFs have been manually imported; the source URLs in their manifest rows still need confirmation.
+- Current parse report covers 42 documents: 15,453 units, 5,388 parents, 7,382 children (max child 447 tokens),
+  and 11,182 bank metrics. Current rule KG report: 13,907 nodes, 15,828 edges, 0 edges without chunk
+  provenance; **0 LLM extraction records** and no reviewed entity merges.
+- `docs/corpus.md` now lists 28 candidate documents despite a 15-20 document target. The target/rationale and
+  exact Kaggle dataset contents need a deliberate final review.
+- `README.md` and `reports/phase1_findings.md` still describe the earlier 26-document snapshot. Refresh them,
+  the notebook outputs/figures, and derived statistics against the 42-document corpus before treating Phase 1
+  results as current.
+- Uncommitted project changes: `data/processed/documents.csv`, `data/processed/triage.csv`,
+  `data/raw/manifest.csv`, `docs/corpus.md`, `docs/manual_download.md`, notebooks 01-03,
+  `reports/kg_stats.json`, `reports/parse_report.json`, `src/agents/query.py`, `src/ingest/parse.py`,
+  `src/kg/rules.py`; untracked `data/runs/summary_seed.json`, `reports/seed_cpu_run.log`,
+  `src/ingest/sbp.py`, and `tests/test_sbp.py`. Inspect and preserve before editing.
+
+**Tests:** the last recorded result was 64 passing with Ruff clean (`src tests scripts app`) on 2026-11-16.
+The current SBP parser and other dirty code have not been verified against that baseline; run focused SBP/parser
+tests, then the full suite and Ruff before considering this worktree ready.
 
 ### Measured so far
 
@@ -44,6 +68,8 @@
 - **Parse accuracy** (`reports/parse_accuracy.md`): section labels 39/40 on a 10-page-per-family sample;
   11,182/11,182 table values verbatim on their PDF page.
 - **Rule KG** (`reports/kg_stats.json`): 13,077 nodes, 14,993 edges (324 AMENDS, 8 SUPERSEDES), 0 without provenance.
+- **Expanded corpus rule KG** (current local report): 13,907 nodes, 15,828 edges (328 AMENDS, 9 SUPERSEDES),
+  0 without provenance. LLM extraction is not merged yet.
 - **Seed, retrieval only** (evidence recall; 1,500-token budget, 6 blocks): A0 0.667 · A1 0.833 · A2 0.722 ·
   A3 0.722 · A4 0.722 · A5 0.778.
 - **Seed, CPU generation (Ollama qwen2.5:1.5b)**, `data/runs/A0_seed_ollama-qwen2.5-1.5b/run.json`:
@@ -57,6 +83,10 @@
   **A0 vs A4:** +0.111 kf_all, bootstrap 95% CI [-0.167, 0.389], McNemar p = 0.69 (A4 wins 4, A0 wins 2):
   **not significant on 18 items.** Direction: graph helps fee lookups (table metrics) and period comparison;
   it loses the definition (graph linker misses s.2(37)) and exceptions. Amendment questions fail for both.
+- **GPU seed generation** (local `data/runs/summary_seed.json`, Qwen2.5-1.5B on T4; 20 items, 18 answerable,
+  2 unanswerable): A0 kf_all 0.056 / evidence recall 0.667; A1 0.278 / 0.833; A4 0.389 / 0.722.
+  Unanswerable abstention: A0 1.0, A1 1.0, A4 0.5. This is a smoke test, not publishable evidence. RunRecords
+  have an empty `git_commit` and predate the latest code changes, so rerun after freezing the current code.
 - Main failure seen: the 1.5B model picks the wrong row from fee tables full of similar amounts (the value
   is a real fee from the cited block, so the validator can't catch it), and it never abstains on unanswerable
   questions. 20 items are far too few to conclude anything.
@@ -67,17 +97,24 @@ the prompt (now no example; the validator also checks that 60% of answer words o
 
 ## Next task
 
-1. CPU seed runs for A0 and A4 are done and pushed to `done`; demo cache filled from A4
-   (`data/demo/cached_answers.jsonl`, git-ignored). Seed items are for smoke tests only: **don't tune on them.**
-2. Handle whichever inputs have arrived, in the order of [When inputs arrive](#when-inputs-arrive).
-3. Agent-side items open regardless of inputs: #10 Meezan dead links, #11 more bank adapters (product terms such
-   as account opening and loan rescheduling, not only fees), #50/#51 related work with verified references and a
-   novelty search log. If abstention on unanswerable items stays at 0 after the GPU seed run, add an
-   abstention gate (e.g. abstain when coverage gaps remain after the fallback) and measure it on dev only.
+1. **Resume safely on `stage3-complete`**: inspect the listed dirty files; run focused tests for the new SBP
+   parser and changed rule/query/parse code; then full tests and Ruff. Do not stage unrelated files outside
+   this project.
+2. Verify the 16 manually imported SBP/SECP `source_url` values and version metadata against the original
+   browser/download records; confirm the SECP retrieval-only restriction and that no restricted source text
+   entered training or public artifacts. Verify the 42 raw PDFs against the manifest.
+3. Refresh Phase 1 notebook outputs, figures, `reports/phase1_findings.md`, `README.md`, and any affected parse/KG
+   stats for the 42-document corpus. Resolve the 15-20 vs 28-document curation mismatch in `docs/corpus.md`.
+4. Rebuild and validate parse/KG/index/bundle after code and corpus changes; commit the expanded-corpus work.
+   The current seed GPU RunRecords are smoke tests only and must be rerun against the frozen code if needed.
+5. Continue with the outstanding inputs and stages in [When inputs arrive](#when-inputs-arrive) and
+   [Roadmap to the end](#roadmap-to-the-end). **Never tune on seed items.**
+6. Agent/paper items that can proceed independently: #10 Meezan dead links, #11 bank adapters for product terms,
+   #50/#51 related work with verified references and a novelty search log.
 
 ## When inputs arrive
 
-1. **`kg_extraction_out.zip` (GPU job 2):** unzip into `data/kg/`; `python -m kg.build` (merges
+1. **`kg_extraction_out.zip` (GPU job 2, not run yet):** unzip into `data/kg/`; `python -m kg.build` (merges
    `llm_extractions.jsonl`, remaps chunk ids by text hash, writes `merge_proposals.csv`, `core_entities.csv`);
    report the bake-off from `bakeoff_summary.json`; rebuild index/bundle (`bash scripts/rebuild_all.sh` is not
    needed unless parsing changed: `python -m kg.build && python scripts/make_gpu_bundle.py`).
@@ -85,13 +122,13 @@ the prompt (now no example; the validator also checks that 60% of answer words o
    `bakeoff_*.jsonl`; pick the extraction model; record triple precision/recall (#27) in the paper.
 3. **`t4_spike_results.json` (GPU job 1):** fill `docs/infra.md`; pin the reported versions in the notebooks' pip
    cells (`scripts/build_gpu_notebooks.py`, then regenerate).
-4. **`answers_out.zip` seed (GPU job 3):** unzip into `data/runs/`; `python -m evaluation.stats --table data/runs/*_seed_hf-*`;
-   compare with the CPU run; cache demo answers from the HF A4 run. **That closes M1.**
-5. **SBP/SECP PDFs (#7/#8):** `ingest.scrape --manual-import` → `ingest.triage` → `ingest.ocr --workers 6` →
-   `ingest.clean` → `bash scripts/rebuild_all.sh` → `scripts/check_parse.py sample` on the new family (extend
-   `structure.py` if circular numbering differs; add an SBP family to `FAMILIES`) → re-execute notebooks 01-03 →
-   refresh `reports/phase1_findings.md`, README, `docs/corpus.md` → re-run GPU job 2 on the new chunks only
-   (resume skips the rest).
+4. **Seed answers (GPU job 3):** A0/A1/A4 outputs are already present locally. Inspect/cache from the A4 GPU run
+   if desired, but rerun against the frozen current code because these RunRecords have no commit hash. Seed items
+   are smoke tests only; this does not close M1 until the cited-answer demo path is verified on the frozen build.
+5. **SBP/SECP PDFs (#7/#8):** PDFs have been manually imported and parsed locally (14 SBP, 2 SECP); the SBP
+   parser and tests are currently uncommitted. Finish source URL/licence checks, test, re-run the parse checks and
+   rebuild the index/bundle; re-execute notebooks 01-03 and refresh the 42-document report/README. Re-run GPU
+   job 2 on the new chunks only after confirming SECP is retrieval-only.
 6. **QA CSV (#37/#38):** `qa_tools.py from-csv` → `check` → reviewer CSVs → `kappa` (#39) → gold paths pass (#40)
    → `split`; commit `data/qa/dev.jsonl` and `data/qa/test.sha256` (not test.jsonl content if licences forbid; decide with #53).
 7. **Judge outputs (GPU job 4) + human ratings CSV (#46):** `python -m evaluation.judge --calibrate data/eval/human_ratings.csv`.
@@ -102,17 +139,19 @@ Every remaining step, in order. **U** = the user / teammates, **G** = a GPU note
 **A** = the agent.
 
 ### Stage A — finish M1 (walking skeleton)
-- [ ] A: A4 seed CPU run committed (Next task 1).
+- [x] A: A0/A4 seed CPU runs exist on `done`; A4 cache was generated for the local demo. Seed items are smoke tests only.
 - [x] G: job 1 `00_t4_spike` → `docs/infra.md` (#20), incl. the Granite 8B judge (5.6 GB peak, ~17 min first download).
-- [ ] G: job 3 `02_answers` `SPLIT="seed"` (A0, A1, A4) → A records the first GPU RunRecords.
+- [x] G: job 3 `02_answers` `SPLIT="seed"` (A0, A1, A4) has local outputs/RunRecords; re-run after code freeze because the current RunRecords have no commit hash.
 - [ ] U: push/PR `done` → `main`; move CI to the repo root so it runs (layout decision); confirm Kaggle datasets are private.
-- **Done when:** a seed question gets a cited answer from the graph system and the baseline on GPU, both scored, shown in the demo.
+- **Still needed:** verify the cited-answer demo using the frozen build; decide whether the existing CI workflow needs moving and confirm Kaggle privacy.
 
 ### Stage B — finish the corpus (M2, WS-A)
-- [ ] U: **SBP (#7) and SECP (#8) manual downloads** into `data/inbox/` with `inbox.csv` — highest priority.
-- [ ] A: ingest, parse-check the new families, rebuild, refresh Phase 1 reports (When inputs 5).
+- [x] U: SBP (#7) and SECP (#8) PDFs manually downloaded to `data/inbox/` and added to the 42-document manifest.
+- [ ] A: verify inferred source URLs/version metadata, validate hashes, test SBP structure parsing, refresh Phase 1
+  reports/notebooks/README on the 42-document corpus, and reconcile the target list (When inputs 5).
 - [ ] A: #10 Meezan dead links; #11 2-3 more bank adapters with product terms.
-- [ ] U + A: #13 final 15-20 document list with reasons in `docs/corpus.md`; update the Kaggle raw dataset.
+- [ ] U + A: #13 final corpus list with reasons in `docs/corpus.md`; reconcile its 15-20 target with the 28 listed
+  candidates, then update and verify the Kaggle raw dataset.
 
 ### Stage C — full KG (M2, WS-B)
 - [ ] U: annotate the 30 gold chunks (#22).
@@ -154,12 +193,13 @@ Proposal-fix issues already resolved in code (close when the PR merges): #55 (ch
 
 | Item | Blocks | Status |
 |---|---|---|
-| Download SBP documents by hand (#7) | corpus, most example questions | **Highest priority** |
-| Download SECP documents by hand (#8) | cross-regulatory questions | Not done |
+| Confirm SBP source URLs/metadata and validate the manual imports (#7) | reliable citations/corpus | PDFs imported; source URLs were inferred and need confirmation |
+| Confirm SECP source URLs/metadata/licence and retrieval-only handling (#8) | corpus and publication decision | PDFs imported; URLs need confirmation; do not train on SECP text |
 | QA authoring (#36-#40) | dev/test, all results | **Slowest task**, not started |
 | Upload `dist/pkfinreg_bundle.zip` (latest, commit 393044a+) as a private Kaggle dataset | GPU jobs 2-5 | Not done |
-| GPU job 1 (T4 spike) | infra notes | **Done** 2026-11-16 (`docs/infra.md`), incl. Granite 8B; only quotas not filled in |
-| GPU job 2 (KG extraction, ~8 h with 3B, resumable), job 3 (seed answers) | LLM facts, M1 on GPU | Not done |
+| GPU job 1 (T4 spike) | infra notes | **Done** 2026-11-16 (`docs/infra.md`), incl. Granite 8B; record/confirm quotas |
+| GPU job 2 (KG extraction, ~8 h with 3B, resumable) | LLM facts / KG bake-off | Not run |
+| GPU job 3 (seed answers) | M1 GPU smoke test | A0/A1/A4 runs exist locally; rerun with commit-hash after code freeze and validate demo |
 | Annotate `data/kg/gold_template.jsonl` (#22) | bake-off scoring | Not done |
 | PR `done` → `main` | teammates, CI | branch pushed, no PR |
 | CI workflow under `ds_project/...`, not the repo root | "CI must pass" | needs a layout decision |
@@ -180,8 +220,11 @@ Proposal-fix issues already resolved in code (close when the PR merges): #55 (ch
   including the seed results). Never open PRs, merge, or touch issues unless asked. Messages reference issues
   (`Refs #N`) and carry **no Co-Authored-By: Claude or other Claude attribution**.
 - **The git root is `C:/sem7/ds`.** Stage only files inside `ds_project/agentic-graphrag-pk-finreg-main/`; never
-  `assignment-1/`, `netflix_titles.csv`, `phase1_submission.zip`. Phase 1 notebooks show re-run timestamp diffs
-  only; leave them unstaged.
+  `assignment-1/`, `netflix_titles.csv`, or `phase1_submission.zip`. The current Phase 1 notebook diffs are part
+  of the expanded-corpus work; inspect them rather than assuming they are timestamp-only. Stage only intentional
+  project files and never raw PDFs, extracted text, private Kaggle bundles, or evaluation answer dumps.
+- The current status also has unrelated untracked items outside this project: `assignment-1/`,
+  `phase1_submission.zip`, and `netflix_titles.csv`. Leave them untouched.
 - **Memory:** the machine has 14.7 GB and often < 2 GB free. Run one Ollama evaluation at a time; if Claude Code
   reaps a background job for memory, don't restart it unasked, and check for orphaned `python.exe`
   `evaluation.evaluate` processes (stop only those, by PID).
@@ -189,7 +232,8 @@ Proposal-fix issues already resolved in code (close when the PR merges): #55 (ch
 ## Environment notes
 
 - GitHub account `ayeshayyyy` (local git config; `gh` logged in). `gh` may need `export PATH="$PATH:/c/Program Files/GitHub CLI"`.
-- Python: `.venv/Scripts/python` (3.13). `pip install -r requirements.txt && pip install -e ".[dev]"`. torch is the CPU wheel.
+- Python: `.venv/Scripts/python` (3.13), if the venv exists. `pip install -r requirements.txt && pip install -e ".[dev]"`.
+  torch is the CPU wheel.
 - Run: `.venv/Scripts/python -m pytest -q`, `.venv/Scripts/ruff check src tests scripts app`.
 - Ollama runs locally with `qwen2.5:1.5b` (`--llm ollama:qwen2.5:1.5b`, ~5-80 s per answer, p50 36 s).
 - `PYTHONIOENCODING=utf-8` before printing document text. Write files with Write/Edit, not heredocs, when they
