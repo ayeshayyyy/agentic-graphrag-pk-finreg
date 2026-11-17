@@ -16,9 +16,9 @@
 - **Project stage:** the core pipeline, systems, evaluation, demo, and GPU notebooks are implemented. The T4
   spike and seed GPU answer run have been executed. Completion still requires validating the expanded corpus,
   KG extraction, human annotation/QA, full dev/test experiments, licensing decisions, paper results, and release.
-- **Current worktree:** several project files are modified and SBP parser code/tests and run summaries are
-  untracked. Do not overwrite or discard them. See the Git rule below for the exact current file list and the
-  unrelated files outside this project that must not be staged.
+- **Expanded corpus work:** SBP parsing, its regression tests, the 42-document metadata, refreshed notebooks and
+  local parse/KG reports are being committed with this handoff. SBP/parser tests passed (10); full suite passed
+  (69); Ruff passed on 2026-11-17.
 
 | Area | Code | Status |
 |---|---|---|
@@ -51,15 +51,14 @@
 - `README.md` and `reports/phase1_findings.md` still describe the earlier 26-document snapshot. Refresh them,
   the notebook outputs/figures, and derived statistics against the 42-document corpus before treating Phase 1
   results as current.
-- Uncommitted project changes: `data/processed/documents.csv`, `data/processed/triage.csv`,
+- The expanded corpus changes include refreshed `data/processed/documents.csv`, `data/processed/triage.csv`,
   `data/raw/manifest.csv`, `docs/corpus.md`, `docs/manual_download.md`, notebooks 01-03,
   `reports/kg_stats.json`, `reports/parse_report.json`, `src/agents/query.py`, `src/ingest/parse.py`,
-  `src/kg/rules.py`; untracked `data/runs/summary_seed.json`, `reports/seed_cpu_run.log`,
-  `src/ingest/sbp.py`, and `tests/test_sbp.py`. Inspect and preserve before editing.
+  `src/kg/rules.py`, new `src/ingest/sbp.py` and `tests/test_sbp.py`, plus `data/runs/summary_seed.json`.
+  The local `reports/seed_cpu_run.log` is a generated log and is not included in the push.
 
-**Tests:** the last recorded result was 64 passing with Ruff clean (`src tests scripts app`) on 2026-11-16.
-The current SBP parser and other dirty code have not been verified against that baseline; run focused SBP/parser
-tests, then the full suite and Ruff before considering this worktree ready.
+**Tests:** focused SBP/parser tests: 10 passed; full suite: 69 passed; Ruff clean (`src tests scripts app`),
+all on 2026-11-17.
 
 ### Measured so far
 
@@ -97,19 +96,16 @@ the prompt (now no example; the validator also checks that 60% of answer words o
 
 ## Next task
 
-1. **Resume safely on `stage3-complete`**: inspect the listed dirty files; run focused tests for the new SBP
-   parser and changed rule/query/parse code; then full tests and Ruff. Do not stage unrelated files outside
-   this project.
-2. Verify the 16 manually imported SBP/SECP `source_url` values and version metadata against the original
+1. Verify the 16 manually imported SBP/SECP `source_url` values and version metadata against the original
    browser/download records; confirm the SECP retrieval-only restriction and that no restricted source text
    entered training or public artifacts. Verify the 42 raw PDFs against the manifest.
-3. Refresh Phase 1 notebook outputs, figures, `reports/phase1_findings.md`, `README.md`, and any affected parse/KG
+2. Refresh Phase 1 notebook outputs, figures, `reports/phase1_findings.md`, `README.md`, and any affected parse/KG
    stats for the 42-document corpus. Resolve the 15-20 vs 28-document curation mismatch in `docs/corpus.md`.
-4. Rebuild and validate parse/KG/index/bundle after code and corpus changes; commit the expanded-corpus work.
-   The current seed GPU RunRecords are smoke tests only and must be rerun against the frozen code if needed.
-5. Continue with the outstanding inputs and stages in [When inputs arrive](#when-inputs-arrive) and
+3. Rebuild and validate parse/KG/index/bundle after code and corpus changes; the current seed GPU RunRecords are
+   smoke tests only and must be rerun against the frozen code if needed.
+4. Continue with the outstanding inputs and stages in [When inputs arrive](#when-inputs-arrive) and
    [Roadmap to the end](#roadmap-to-the-end). **Never tune on seed items.**
-6. Agent/paper items that can proceed independently: #10 Meezan dead links, #11 bank adapters for product terms,
+5. Agent/paper items that can proceed independently: #10 Meezan dead links, #11 bank adapters for product terms,
    #50/#51 related work with verified references and a novelty search log.
 
 ## When inputs arrive

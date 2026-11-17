@@ -30,7 +30,38 @@ FOOTNOTE_AMEND = re.compile(
 )
 ACT_SECTION_REF = re.compile(r"\b(?:in|for|after|before|of)\s+section\s+(\d{1,3}[A-Z]{0,4})\b")
 WEF = re.compile(r"with effect from (?:the )?([^,;.]{4,40}?\d{4})", re.IGNORECASE)
+SBP_REG = re.compile(r"^Regulation (?:[ROG]-)?\d{1,3}\b")  # "Regulation R-8", AML "Regulation 2"
 MARKER = re.compile(r"^(?:Part [A-Z]:|[A-Z]|\d{1,2}|[a-z]|[ivx]+)\s+")
+
+
+SBP_REF = re.compile(r"\b(?:regulation\s+|PR\s+)?([ROG])\s*-\s*(\d{1,2})\b", re.IGNORECASE)
+SBP_MIN_OVERLAP = 0.3
+STOP = {"the", "and", "for", "with", "that", "this", "from", "shall", "have", "been", "will", "such", "their", "which",
+        "under", "other", "these", "into", "than", "banks", "bank", "dfis", "regulation", "regulations",
+        "prudential", "circular", "letter", "state", "pakistan", "please", "refer", "amended", "following", "para",
+        "also"}
+
+
+def sbp_family(text: str) -> str:
+    t = text.lower()
+    if re.search(r"corporate|commercial banking", t):
+        return "corporate"
+    if "consumer" in t:
+        return "consumer"
+    if re.search(r"\bsmes?\b|small (?:&|and) medium", t):
+        return "sme"
+    return ""
+
+
+def sbp_booklet(d: dict) -> str:
+    """Family of an SBP Prudential Regulations booklet ("" for circulars and other SBP documents)."""
+    if d["regulator"] != "SBP" or d["doc_type"] != "regulation" or not d["title"].startswith("Prudential Regulations"):
+        return ""
+    return sbp_family(d["title"])
+
+
+def content_words(text: str) -> set[str]:
+    return {w[:7] for w in re.findall(r"[a-z]{4,}", text.lower()) if w not in STOP}
 
 
 def load_docs() -> dict[str, dict]:
@@ -59,6 +90,8 @@ def section_of(path: list[str]) -> tuple[list[str], str | None]:
     for i, p in enumerate(path):
         if p.startswith("s."):
             return path[: i + 1], p[2:].split()[0]
+        if p.startswith("Regulation ") and SBP_REG.match(p):  # SBP Prudential Regulations: "Regulation R-8 ..."
+            return path[: i + 1], p.split()[1]
     return [p for p in path if p != "footnotes"], None
 
 
@@ -131,6 +164,8 @@ class RuleBuilder:
         for d in self.docs.values():
             if d["regulator"] == "BANK" and "addendum" not in d["title"].lower() and d["doc_id"] in self.first_chunk:
                 groups[(d["publisher"], bank_family(d["title"]))].append(d)
+            elif d["regulator"] == "SBP" and sbp_booklet(d) and d["doc_id"] in self.first_chunk:
+                groups[("SBP", sbp_booklet(d))].append(d)  # editions of one Prudential Regulations booklet
         for docs in groups.values():
             by_period: dict[str, list[dict]] = defaultdict(list)
             for d in docs:
@@ -199,6 +234,35 @@ class RuleBuilder:
                     self.edge(src, "AMENDS", target, cid, u["section"], page, "rules:amend-act", 0.9,
                               eff=wef.group(1) if wef else year)
 
+    def add_sbp_amendments(self, units: list[dict], u2p: dict[str, str]) -> None:
+        """SBP circulars -> the Prudential Regulation they amend ("R-8 of Prudential Regulations for
+        Corporate / Commercial Banking"). Regulation numbers were renumbered across booklet editions, so
+        an edge is kept only when the circular paragraph shares enough wording with the target regulation;
+        the overlap is the edge confidence."""
+        booklets = {}
+        for doc_id, d in sorted(self.docs.items(), key=lambda x: x[1].get("version_date", "")):
+            if sbp_booklet(d):
+                booklets[sbp_booklet(d)] = doc_id  # latest edition wins
+        prov_text: dict[str, set[str]] = defaultdict(set)
+        for u in units:
+            if u["unit_id"] in u2p and self.docs[u["doc_id"]]["doc_type"] == "regulation":
+                prov_text[u2p[u["unit_id"]]] |= content_words(u["text"])
+        for u in units:
+            d = self.docs[u["doc_id"]]
+            if d["regulator"] != "SBP" or d["doc_type"] != "circular" or not u["meta"].get("chunk_id"):
+                continue
+            words = content_words(u["text"])
+            for m in SBP_REF.finditer(u["text"]):
+                window = u["text"][max(0, m.start() - 40): m.end() + 140]
+                fam = sbp_family(window) or sbp_family(d["title"])
+                target = f"prov:{booklets.get(fam)}:{m.group(1).upper()}-{m.group(2)}"
+                if fam not in booklets or target not in self.kg.g or not words:
+                    continue
+                overlap = len(words & prov_text[target]) / len(words)
+                if overlap >= SBP_MIN_OVERLAP:
+                    self.edge(u2p[u["unit_id"]], "AMENDS", target, u["meta"]["chunk_id"], u["section"],
+                              u["pages"][0], "rules:amend-circular", round(overlap, 2), eff=d["version_date"])
+
     # -- bank tables ----------------------------------------------------------------------
     def add_products(self, units: list[dict], metrics: list[MetricTuple]) -> None:
         chunk_of_unit = {u["unit_id"]: u["meta"].get("chunk_id") for u in units}
@@ -254,5 +318,6 @@ def build_rule_kg() -> KG:
     b.add_supersedes()
     u2p = b.add_provisions(units)
     b.add_amendments(units, u2p)
+    b.add_sbp_amendments(units, u2p)
     b.add_products(units, metrics)
     return b.kg

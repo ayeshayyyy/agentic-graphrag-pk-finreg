@@ -23,6 +23,7 @@ from pathlib import Path
 
 from .bank_tables import parse_bank_pdf
 from .chunk import CHILD_MAX, PARENT_MAX, build_chunks
+from .sbp import parse_sbp_circular, parse_sbp_regulation
 from .structure import Unit, parse_statute
 from .tokens import count_tokens, tokenizer_name
 
@@ -70,6 +71,11 @@ def parse_doc(doc: dict, pages: list[dict]):
         pdf = ROOT / "data" / "raw" / doc["path"]
         units, metrics = parse_bank_pdf(str(pdf), doc_id, doc["publisher"], doc.get("version_date", ""), skip)
         return units, metrics, good
+    if doc["regulator"] == "SBP":
+        sbp_pages = [(int(r["page"]), r["clean_text"]) for r in good]
+        if doc["doc_type"] == "circular":
+            return parse_sbp_circular(doc_id, doc["title"], sbp_pages), [], good
+        return parse_sbp_regulation(doc_id, sbp_pages), [], good
     units = parse_statute(
         doc_id, doc["title"], [(int(r["page"]), r["clean_text"]) for r in good],
         footnotes=doc["doc_type"] in FOOTNOTED_TYPES, monotonic=doc["doc_type"] == "amending-act",
@@ -84,7 +90,8 @@ def coverage(units: list[Unit], good_pages: list[dict]) -> dict:
                         and u.path != ["Schedule of charges"])
         structured = sectioned
     else:
-        sectioned = sum(count_tokens(u.text) for u in units if any(p.startswith("s.") for p in u.path))
+        sectioned = sum(count_tokens(u.text) for u in units
+                        if any(p.startswith(("s.", "Regulation ")) for p in u.path))
         structured = sum(count_tokens(u.text) for u in units if u.path != ["Preamble"])
     page_tok = sum(int(r["tokens"]) for r in good_pages)
     return {

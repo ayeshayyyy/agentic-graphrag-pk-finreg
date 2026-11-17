@@ -28,9 +28,18 @@ DOC_HINTS = {
     "income tax ordinance": "Income Tax Ordinance", "ordinance": "Income Tax Ordinance", "ito": "Income Tax Ordinance",
     "income tax rules": "Income Tax Rules", "rules, 2002": "Income Tax Rules",
     "finance act": "Finance Act",
+    "prudential regulation": "Prudential Regulations", "consumer financing": "Consumer Financing",
+    "consumer finance": "Consumer Financing", "sme financing": "Small & Medium Enterprise",
+    "sme finance": "Small & Medium Enterprise", "small and medium": "Small & Medium Enterprise",
+    "corporate / commercial": "Corporate / Commercial", "corporate/commercial": "Corporate / Commercial",
+    "corporate and commercial": "Corporate / Commercial", "circular": "Circular",
+    "aml": "AML", "anti-money laundering": "AML", "money laundering": "AML", "fair treatment": "Fair Treatment",
+    "business conduct": "Business Conduct", "distribution of dividend": "Distribution of Dividends",
+    "dividends regulations": "Distribution of Dividends", "companies regulations": "Companies Regulations",
     "schedule of charges": "SOBC", "sobc": "SOBC", "bank charges": "SOBC", "islamic": "ISOBC", "isobc": "ISOBC",
 }
 SECTION_RE = re.compile(r"\b(?:section|sec\.?|s\.)\s*(\d{1,3}[A-Z]{0,4})\b", re.IGNORECASE)
+SBP_REG_RE = re.compile(r"\b(?:regulation\s+|PR\s+)?([ROG]-\d{1,2})\b")  # SBP Prudential Regulations "R-8"
 RULE_RE = re.compile(r"\brule\s*(\d{1,3}[A-Z]{0,4})\b", re.IGNORECASE)
 YEAR_RE = re.compile(r"\b(20\d{2})\b")
 HALF_RE = re.compile(r"\b(jan(?:uary)?\s*(?:to|-|–)\s*jun(?:e)?|jul(?:y)?\s*(?:to|-|–)\s*dec(?:ember)?|h1|h2)\b", re.IGNORECASE)
@@ -59,7 +68,7 @@ def parse_query(text: str) -> ParsedQuery:
     q.banks = sorted({v for k, v in BANKS.items() if re.search(rf"\b{k}\b", low)})
     q.regulators = sorted({v for k, v in REGULATORS.items() if k in low})
     q.doc_hints = sorted({v for k, v in DOC_HINTS.items() if k in low})
-    q.sections = list(dict.fromkeys(m.upper() for m in SECTION_RE.findall(text)))
+    q.sections = list(dict.fromkeys([m.upper() for m in SECTION_RE.findall(text)] + SBP_REG_RE.findall(text)))
     q.rules = list(dict.fromkeys(m.upper() for m in RULE_RE.findall(text)))
     q.years = list(dict.fromkeys(YEAR_RE.findall(text)))
     h = HALF_RE.search(text)

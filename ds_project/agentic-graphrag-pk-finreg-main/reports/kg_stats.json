@@ -1,26 +1,27 @@
 {
-  "nodes": 13077,
-  "edges": 14993,
+  "nodes": 13907,
+  "edges": 15828,
   "node_types": {
     "Regulator": 3,
-    "Regulation": 26,
+    "Regulation": 42,
     "Entity": 2,
-    "Provision": 965,
+    "Provision": 1779,
     "Product": 1462,
     "Metric": 10619
   },
   "relations": {
-    "GOVERNED_BY": 1488,
-    "AMENDS": 324,
-    "SUPERSEDES": 8,
-    "PART_OF": 2427,
+    "GOVERNED_BY": 1504,
+    "AMENDS": 328,
+    "SUPERSEDES": 9,
+    "PART_OF": 3241,
     "LIMIT_SET_TO": 10746
   },
   "extractors": {
-    "rules:structure": 3915,
+    "rules:structure": 4745,
     "rules:amend-footnote": 161,
-    "rules:period": 8,
+    "rules:period": 9,
     "rules:amend-act": 163,
+    "rules:amend-circular": 4,
     "rules:table": 10746
   },
   "llm": {

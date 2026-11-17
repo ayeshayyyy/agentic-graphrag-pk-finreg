@@ -38,9 +38,9 @@
       "child_tokens_max": 447,
       "parent_tokens_max": 794,
       "parent_tokens_median": 212,
-      "unit_tokens": 274574,
-      "page_tokens_cl100k": 284402,
-      "share_in_section": 0.644,
+      "unit_tokens": 274748,
+      "page_tokens_cl100k": 284618,
+      "share_in_section": 0.643,
       "share_structured": 1.0
     },
     "federal-49ad283594c4": {
@@ -72,15 +72,15 @@
         "section": 11
       },
       "sections": 18,
-      "parents": 145,
-      "children": 285,
+      "parents": 149,
+      "children": 290,
       "metrics": 0,
       "child_tokens_max": 442,
       "parent_tokens_max": 790,
-      "parent_tokens_median": 708,
-      "unit_tokens": 87067,
-      "page_tokens_cl100k": 96551,
-      "share_in_section": 0.411,
+      "parent_tokens_median": 705,
+      "unit_tokens": 89073,
+      "page_tokens_cl100k": 98677,
+      "share_in_section": 0.401,
       "share_structured": 1.0
     },
     "federal-6b12faf0b1e9": {
@@ -501,12 +501,325 @@
       "page_tokens_cl100k": 13981,
       "share_in_section": 1.0,
       "share_structured": 1.0
+    },
+    "state-1e807b3d0b09": {
+      "regulator": "SBP",
+      "units": 33,
+      "unit_kinds": {
+        "preamble": 1,
+        "section": 23,
+        "subsection": 9
+      },
+      "sections": 24,
+      "parents": 25,
+      "children": 29,
+      "metrics": 0,
+      "child_tokens_max": 444,
+      "parent_tokens_max": 711,
+      "parent_tokens_median": 156,
+      "unit_tokens": 5649,
+      "page_tokens_cl100k": 6430,
+      "share_in_section": 0.571,
+      "share_structured": 0.925
+    },
+    "state-bde77d286503": {
+      "regulator": "SBP",
+      "units": 91,
+      "unit_kinds": {
+        "preamble": 1,
+        "section": 37,
+        "subsection": 53
+      },
+      "sections": 38,
+      "parents": 45,
+      "children": 55,
+      "metrics": 0,
+      "child_tokens_max": 435,
+      "parent_tokens_max": 784,
+      "parent_tokens_median": 193,
+      "unit_tokens": 10619,
+      "page_tokens_cl100k": 11883,
+      "share_in_section": 0.511,
+      "share_structured": 0.971
+    },
+    "state-53189f5369cc": {
+      "regulator": "SBP",
+      "units": 134,
+      "unit_kinds": {
+        "preamble": 1,
+        "section": 23,
+        "subsection": 110
+      },
+      "sections": 24,
+      "parents": 38,
+      "children": 62,
+      "metrics": 0,
+      "child_tokens_max": 440,
+      "parent_tokens_max": 791,
+      "parent_tokens_median": 478.0,
+      "unit_tokens": 16933,
+      "page_tokens_cl100k": 18036,
+      "share_in_section": 0.546,
+      "share_structured": 0.998
+    },
+    "state-5204fda56d00": {
+      "regulator": "SBP",
+      "units": 6,
+      "unit_kinds": {
+        "section": 1,
+        "subsection": 5
+      },
+      "sections": 1,
+      "parents": 3,
+      "children": 4,
+      "metrics": 0,
+      "child_tokens_max": 413,
+      "parent_tokens_max": 736,
+      "parent_tokens_median": 360,
+      "unit_tokens": 1095,
+      "page_tokens_cl100k": 1142,
+      "share_in_section": 0.0,
+      "share_structured": 1.0
+    },
+    "state-83a4f2eabff7": {
+      "regulator": "SBP",
+      "units": 3,
+      "unit_kinds": {
+        "section": 1,
+        "subsection": 2
+      },
+      "sections": 1,
+      "parents": 1,
+      "children": 1,
+      "metrics": 0,
+      "child_tokens_max": 212,
+      "parent_tokens_max": 212,
+      "parent_tokens_median": 212,
+      "unit_tokens": 179,
+      "page_tokens_cl100k": 234,
+      "share_in_section": 0.0,
+      "share_structured": 1.0
+    },
+    "state-a8f13401b3cb": {
+      "regulator": "SBP",
+      "units": 1,
+      "unit_kinds": {
+        "section": 1
+      },
+      "sections": 1,
+      "parents": 1,
+      "children": 1,
+      "metrics": 0,
+      "child_tokens_max": 177,
+      "parent_tokens_max": 177,
+      "parent_tokens_median": 177,
+      "unit_tokens": 152,
+      "page_tokens_cl100k": 208,
+      "share_in_section": 0.0,
+      "share_structured": 1.0
+    },
+    "state-6cae020831aa": {
+      "regulator": "SBP",
+      "units": 3,
+      "unit_kinds": {
+        "section": 1,
+        "subsection": 2
+      },
+      "sections": 1,
+      "parents": 1,
+      "children": 1,
+      "metrics": 0,
+      "child_tokens_max": 356,
+      "parent_tokens_max": 356,
+      "parent_tokens_median": 356,
+      "unit_tokens": 326,
+      "page_tokens_cl100k": 381,
+      "share_in_section": 0.0,
+      "share_structured": 1.0
+    },
+    "state-aba058b0bbc2": {
+      "regulator": "SBP",
+      "units": 6,
+      "unit_kinds": {
+        "section": 1,
+        "subsection": 5
+      },
+      "sections": 1,
+      "parents": 1,
+      "children": 3,
+      "metrics": 0,
+      "child_tokens_max": 420,
+      "parent_tokens_max": 664,
+      "parent_tokens_median": 664,
+      "unit_tokens": 633,
+      "page_tokens_cl100k": 693,
+      "share_in_section": 0.0,
+      "share_structured": 1.0
+    },
+    "state-1ab3874b3665": {
+      "regulator": "SBP",
+      "units": 2,
+      "unit_kinds": {
+        "section": 1,
+        "subsection": 1
+      },
+      "sections": 1,
+      "parents": 1,
+      "children": 1,
+      "metrics": 0,
+      "child_tokens_max": 197,
+      "parent_tokens_max": 197,
+      "parent_tokens_median": 197,
+      "unit_tokens": 158,
+      "page_tokens_cl100k": 194,
+      "share_in_section": 0.0,
+      "share_structured": 1.0
+    },
+    "state-b337d409fe94": {
+      "regulator": "SBP",
+      "units": 6,
+      "unit_kinds": {
+        "section": 1,
+        "subsection": 5
+      },
+      "sections": 1,
+      "parents": 1,
+      "children": 2,
+      "metrics": 0,
+      "child_tokens_max": 411,
+      "parent_tokens_max": 594,
+      "parent_tokens_median": 594,
+      "unit_tokens": 567,
+      "page_tokens_cl100k": 639,
+      "share_in_section": 0.0,
+      "share_structured": 1.0
+    },
+    "state-93f17102d6a7": {
+      "regulator": "SBP",
+      "units": 33,
+      "unit_kinds": {
+        "preamble": 1,
+        "section": 23,
+        "subsection": 9
+      },
+      "sections": 24,
+      "parents": 25,
+      "children": 29,
+      "metrics": 0,
+      "child_tokens_max": 445,
+      "parent_tokens_max": 711,
+      "parent_tokens_median": 159,
+      "unit_tokens": 5660,
+      "page_tokens_cl100k": 6430,
+      "share_in_section": 0.568,
+      "share_structured": 0.925
+    },
+    "state-2eccb4b75e27": {
+      "regulator": "SBP",
+      "units": 273,
+      "unit_kinds": {
+        "preamble": 1,
+        "section": 20,
+        "subsection": 252
+      },
+      "sections": 21,
+      "parents": 36,
+      "children": 59,
+      "metrics": 0,
+      "child_tokens_max": 446,
+      "parent_tokens_max": 784,
+      "parent_tokens_median": 518.5,
+      "unit_tokens": 16896,
+      "page_tokens_cl100k": 18064,
+      "share_in_section": 0.618,
+      "share_structured": 0.981
+    },
+    "state-bfd5b3378def": {
+      "regulator": "SBP",
+      "units": 2,
+      "unit_kinds": {
+        "section": 1,
+        "subsection": 1
+      },
+      "sections": 1,
+      "parents": 1,
+      "children": 1,
+      "metrics": 0,
+      "child_tokens_max": 260,
+      "parent_tokens_max": 260,
+      "parent_tokens_median": 260,
+      "unit_tokens": 211,
+      "page_tokens_cl100k": 257,
+      "share_in_section": 0.0,
+      "share_structured": 1.0
+    },
+    "state-833c41567790": {
+      "regulator": "SBP",
+      "units": 369,
+      "unit_kinds": {
+        "preamble": 1,
+        "section": 59,
+        "subsection": 309
+      },
+      "sections": 60,
+      "parents": 93,
+      "children": 144,
+      "metrics": 0,
+      "child_tokens_max": 444,
+      "parent_tokens_max": 777,
+      "parent_tokens_median": 449,
+      "unit_tokens": 35697,
+      "page_tokens_cl100k": 37743,
+      "share_in_section": 0.0,
+      "share_structured": 0.988
+    },
+    "securities-a7adf24d6aa7": {
+      "regulator": "SECP",
+      "units": 28,
+      "unit_kinds": {
+        "preamble": 4,
+        "subsection": 21,
+        "footnote": 2,
+        "section": 1
+      },
+      "sections": 11,
+      "parents": 14,
+      "children": 18,
+      "metrics": 0,
+      "child_tokens_max": 415,
+      "parent_tokens_max": 788,
+      "parent_tokens_median": 150.5,
+      "unit_tokens": 3084,
+      "page_tokens_cl100k": 3224,
+      "share_in_section": 0.839,
+      "share_structured": 0.957
+    },
+    "securities-0f6dadf61cf8": {
+      "regulator": "SECP",
+      "units": 570,
+      "unit_kinds": {
+        "preamble": 133,
+        "subsection": 278,
+        "footnote": 106,
+        "section": 53
+      },
+      "sections": 175,
+      "parents": 395,
+      "children": 507,
+      "metrics": 0,
+      "child_tokens_max": 447,
+      "parent_tokens_max": 797,
+      "parent_tokens_median": 217,
+      "unit_tokens": 108337,
+      "page_tokens_cl100k": 111941,
+      "share_in_section": 0.452,
+      "share_structured": 0.999
     }
   },
   "totals": {
-    "units": 13893,
-    "parents": 4703,
-    "children": 6460,
+    "units": 15453,
+    "parents": 5388,
+    "children": 7382,
     "metrics": 11182,
     "children_over_limit": 0,
     "child_max": 450,

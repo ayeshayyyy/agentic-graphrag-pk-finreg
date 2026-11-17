@@ -1,9 +1,9 @@
 doc_id,regulator,publisher,title,doc_type,version_date,acquired_via,page_count,scanned_pages,ocr_pages,needs_ocr_pages,boilerplate_lines_removed,raw_chars,missing_fields,year,low_quality_ocr_pages,ocr_mean_valid_share,empty_pages,usable_pages,clean_chars,clean_tokens,near_dup_max_sim,near_dup_of
 federal-1b611d31c667,FBR,Federal Board of Revenue,"Income Tax Ordinance, 2001 Amended upto 30.06.2026",ordinance,2026-06-30,scraped,839,0,0,0,1431,1655925,,2026,0,,0,839,1642401,481145,0.031,
-federal-6748584fa32d,FBR,Federal Board of Revenue,"Income Tax Rules, 2002 Amended upto 15.09.2026",rules,2026-09-15,scraped,1198,696,696,0,1857,1574539,,2026,547,0.413,69,651,931805,284402,0.015,
-federal-49ad283594c4,FBR,Federal Board of Revenue,Finance Act 2026,amending-act,,scraped,256,179,179,0,292,316899,version_date,2026,22,0.778,0,234,283554,95294,0.084,
-federal-a17a0c7d2082,FBR,Federal Board of Revenue,Finance Act 2025,amending-act,,scraped,292,290,290,0,436,344696,version_date,2025,33,0.851,0,259,292631,96551,0.084,
-federal-6b12faf0b1e9,FBR,Federal Board of Revenue,Finance Act 2024,amending-act,,scraped,89,0,0,0,90,127405,version_date,2024,0,,0,89,123101,38210,0.033,
+federal-6748584fa32d,FBR,Federal Board of Revenue,"Income Tax Rules, 2002 Amended upto 15.09.2026",rules,2026-09-15,scraped,1198,696,696,0,1857,1574539,,2026,546,0.421,69,652,932267,284618,0.015,
+federal-49ad283594c4,FBR,Federal Board of Revenue,Finance Act 2026,amending-act,,scraped,256,179,179,0,292,316899,version_date,2026,22,0.786,0,234,283554,95294,0.083,
+federal-a17a0c7d2082,FBR,Federal Board of Revenue,Finance Act 2025,amending-act,,scraped,292,290,290,0,436,344696,version_date,2025,29,0.856,0,263,297279,98677,0.083,
+federal-6b12faf0b1e9,FBR,Federal Board of Revenue,Finance Act 2024,amending-act,,scraped,89,0,0,0,90,127405,version_date,2024,0,,0,89,123101,38210,0.032,
 hbl-614f617c3c2f,BANK,HBL,SOBC for July to December 2026 – English,schedule-of-charges,2026-H2,scraped,35,0,0,0,101,103712,,2026,0,,0,35,100654,31903,0.778,
 hbl-81a66ceb2efc,BANK,HBL,Addendum to SOBC for January to June 2026 - HBL Premium - English,schedule-of-charges,2026-H1,scraped,1,0,0,0,0,646,,2026,0,,0,1,646,206,0.444,
 hbl-5109930f9e0b,BANK,HBL,SOBC January to June 2026 - English,schedule-of-charges,2026-H1,scraped,33,0,0,0,99,99820,,2026,0,,0,33,96427,30438,0.864,hbl-5a9a71393118
@@ -25,3 +25,19 @@ hbl-4c88e8ad1a6d,BANK,HBL,ISOBC 2025 Jul Dec - English,schedule-of-charges,2025-
 hbl-78dd03f3c6ab,BANK,HBL,Addendum – Islamic Schedule of Bank Charges (ISOBC) for the period from 01.01.2025 to 30 .06.2025 - English,schedule-of-charges,2025,scraped,4,0,0,0,6,6134,,2025,0,,0,4,6058,1950,0.047,
 hbl-e5894812516d,BANK,HBL,ISOBC 2025 - January to June - English,schedule-of-charges,2025-H1,scraped,27,0,0,0,107,74296,,2025,0,,0,27,71992,23629,0.422,
 meezan-49f6a83ddc2d,BANK,Meezan Bank,Schedule of Charges Jan-Jun 2026,schedule-of-charges,2026-H1,scraped,22,0,0,0,62,43862,,2026,0,,0,22,38670,13981,0.009,
+state-1e807b3d0b09,SBP,State Bank of Pakistan,Prudential Regulations for Small & Medium Enterprise Financing (Updated on July 16 2026),regulation,2026-07-16,manual,18,0,0,0,32,27329,,2026,0,,0,18,26289,6430,0.929,state-93f17102d6a7
+state-bde77d286503,SBP,State Bank of Pakistan,Prudential Regulations for Consumer Financing (Updated on August 03 2016),regulation,2016-08-03,manual,29,0,0,0,26,45922,,2016,0,,0,29,45873,11883,0.03,
+state-53189f5369cc,SBP,State Bank of Pakistan,Prudential Regulations for Corporate / Commercial Banking (Updated till June 2024),regulation,2024-06-13,manual,30,0,0,0,43,69677,,2024,0,,0,30,69166,18036,0.062,
+state-5204fda56d00,SBP,State Bank of Pakistan,BPRD Circular No. 13 of 2016: Regulation R-8 of Prudential Regulations for Corporate / Commercial Banking - Rescheduling / Restructuring & Income Recognition,circular,2016-10-07,manual,1,1,1,0,0,4552,,2016,0,0.977,0,1,4550,1142,0.036,
+state-83a4f2eabff7,SBP,State Bank of Pakistan,BPRD Circular Letter No. 32 of 2009: Amendment in R-13 of Prudential Regulations for Consumer Financing,circular,2009-10-12,manual,1,1,1,0,0,754,,2009,0,0.929,0,1,754,234,0.038,
+state-a8f13401b3cb,SBP,State Bank of Pakistan,BPRD Circular No. 15 of 2009: Banking Services for the Visually Impaired Persons,circular,2009-10-12,manual,1,1,1,0,0,763,,2009,0,0.897,0,1,763,208,0.038,
+state-6cae020831aa,SBP,State Bank of Pakistan,BPRD Circular Letter No. 4 of 2000: Rescheduling / Restructuring of Non Performing Loans,circular,2000-02-17,manual,1,1,1,0,0,1344,,2000,0,0.957,0,1,1344,381,0.009,
+state-aba058b0bbc2,SBP,State Bank of Pakistan,BSD Circular No. 10 of 2009: Amendments in Prudential Regulations - Provisioning for Loans and Advances,circular,2009-10-20,manual,1,1,1,0,0,2664,,2009,0,0.967,0,1,2664,693,0.011,
+state-1ab3874b3665,SBP,State Bank of Pakistan,BSD Circular Letter No. 08 of 2009: Prudential Regulation G-1 Corporate Governance - Rotation of External Auditors of Foreign Bank Branches,circular,2009-11-12,manual,1,1,1,0,0,687,,2009,0,0.904,0,1,686,194,0.011,
+state-b337d409fe94,SBP,State Bank of Pakistan,FE Circular No. 03 of 2026: Implementation of Non-Resident Shareholding Registration System,circular,2026-05-25,manual,1,1,1,0,0,2254,,2026,0,0.91,0,1,2254,639,0.003,
+state-93f17102d6a7,SBP,State Bank of Pakistan,Prudential Regulations for Small & Medium Enterprise Financing (Issued on November 06 2025),regulation,2025-11-06,manual,18,1,1,0,32,27382,,2025,1,,0,17,26273,6430,0.929,state-1e807b3d0b09
+state-2eccb4b75e27,SBP,State Bank of Pakistan,AML / CFT / CPF Regulations for SBP Regulated Entities (Updated up to November 28 2022),regulation,2022-11-28,manual,43,0,0,0,74,71687,,2022,0,,0,43,70555,18064,0.002,
+state-bfd5b3378def,SBP,State Bank of Pakistan,BPRD Circular Letter No. 33 of 2022: Anti-Money Laundering / Combating the Financing of Terrorism & Countering Proliferation Financing (AML/CFT/CPF) Regulations,circular,2022-11-28,manual,1,1,1,0,0,886,,2022,0,0.959,0,1,886,257,0.007,
+state-833c41567790,SBP,State Bank of Pakistan,Business Conduct & Fair Treatment of Consumers (FTC) Regulatory Framework (BC&FRF) - BPRD Circular No. 4 of 2025,regulation,2025-10-17,manual,77,0,0,0,81,156352,,2025,0,,0,77,156192,37743,0.002,
+securities-a7adf24d6aa7,SECP,Securities and Exchange Commission of Pakistan,Companies (Distribution of Dividends) Regulations 2017 (Amended upto November 24 2020),rules,2020-11-24,manual,8,0,0,0,8,12749,,2020,0,,0,8,12741,3224,0.004,
+securities-0f6dadf61cf8,SECP,Securities and Exchange Commission of Pakistan,Companies Regulations 2024 (updated upto 25.07.2025),rules,2025-07-25,manual,289,1,1,0,292,393336,,2025,1,,1,288,390310,111941,0.004,
