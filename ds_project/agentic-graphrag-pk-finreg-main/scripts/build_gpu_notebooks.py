@@ -6,8 +6,10 @@
 from nbgen import write_notebook
 
 PIP = """
-# versions measured working on a Colab T4 by gpu/00_t4_spike.ipynb (docs/infra.md)
-%pip install -q "transformers==4.57.6" "accelerate==1.15.0" "bitsandbytes==0.50.2" "outlines==1.3.3" "pydantic>=2.7" "sentence-transformers>=3" faiss-cpu rank_bm25 networkx langgraph
+# versions measured working on a Colab T4 by gpu/00_t4_spike.ipynb (docs/infra.md).
+# huggingface_hub is pinned because Kaggle's image ships hub 2.x, which transformers 4.57 refuses to import with.
+# If transformers was already imported in this session, restart the kernel after this cell.
+%pip install -q "transformers==4.57.6" "huggingface_hub>=0.34,<1.0""accelerate==1.15.0" "bitsandbytes==0.50.2" "outlines==1.3.3" "pydantic>=2.7" "sentence-transformers>=3" faiss-cpu rank_bm25 networkx langgraph
 """
 
 SETUP = '''
