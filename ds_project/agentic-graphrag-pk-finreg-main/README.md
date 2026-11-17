@@ -25,17 +25,25 @@ Raw PDFs are not in git. The record of every document is `data/raw/manifest.csv`
 
 ## Dataset
 
-26 public regulatory PDFs, 2,992 pages, about 1.27M usable tokens (Phase 1 snapshot, 2026-11-09):
+The current local corpus snapshot has **42 PDFs**, 3,512 pages, 2,913 usable pages, and about 1.49M
+cleaned tokens. The SBP and SECP PDFs were manually imported on 2026-11-17; some of their source URLs and
+version metadata still need confirmation. The final corpus list is also under review (see
+[docs/corpus.md](docs/corpus.md)).
 
-| Regulator | Publisher | Documents | Pages | Content |
-|---|---|---:|---:|---|
-| BANK | HBL | 20 | 296 | Schedules of bank charges (SOBC), conventional and Islamic, 2024-2026 |
-| BANK | Meezan Bank | 1 | 22 | Schedule of charges |
-| FBR | Federal Board of Revenue | 5 | 2,674 | Income Tax Ordinance 2001, Income Tax Rules 2002, Finance Acts 2024-2026 |
-| SBP, SECP | | 0 | 0 | Manual download pending (#7, #8) |
+| Regulator | Publisher | Documents | Pages | Usable pages | Cleaned tokens |
+|---|---|---:|---:|---:|---:|
+| BANK | HBL (20), Meezan Bank (1) | 21 | 318 | 318 | 272,944 |
+| FBR | Federal Board of Revenue | 5 | 2,674 | 2,077 | 997,944 |
+| SBP | State Bank of Pakistan | 14 | 223 | 222 | 102,334 |
+| SECP | Securities and Exchange Commission of Pakistan | 2 | 297 | 296 | 115,165 |
+| **Total** | | **42** | **3,512** | **2,913** | **1,488,387** |
 
-- **Sources and terms of use:** [docs/data_sources.md](docs/data_sources.md). FBR text may not be republished, and SECP declares `ai-train=no`, so only metadata, statistics, figures and short snippets are in git.
-- **Per-document record:** `data/raw/manifest.csv` (URL, sha256, retrieval date) and `data/processed/documents.csv` (cleaned metadata and page/token counts).
+- **Sources and terms of use:** [docs/data_sources.md](docs/data_sources.md). FBR text may not be republished.
+  SECP declares `ai-train=no`; SECP text is retrieval-only and must not be used for training. Check
+  [docs/manual_download.md](docs/manual_download.md) for the manual-import and source-verification status.
+- **Per-document record:** `data/raw/manifest.csv` (URL, sha256, retrieval date) and
+  `data/processed/documents.csv` (cleaned metadata and page/token counts). Raw PDFs and full extracted text are
+  not committed.
 
 ## Data access
 
@@ -43,20 +51,25 @@ Raw PDFs are not in git. The record of every document is `data/raw/manifest.csv`
   ```
   kaggle datasets download -d ayeshayyyyyy/ds-dataset-p -p data/raw --unzip
   ```
-- Put the files in `data/raw/bank/` and `data/raw/fbr/` (paths as in `manifest.csv`) and check them with `python -m ingest.scrape --verify`.
+- Put the files under `data/raw/` using paths in `manifest.csv` (including `bank/`, `fbr/`, `sbp/`, and
+  `secp/`) and check them with `python -m ingest.scrape --verify`.
 - Or re-collect the public sources with `python -m ingest.scrape --source all`. Files that changed upstream will fail the hash check.
+- SBP and SECP must be downloaded manually; do not automate access. Use `data/inbox/inbox.csv` and
+  `python -m ingest.scrape --manual-import` as described in [docs/manual_download.md](docs/manual_download.md).
 - **Processed data in git:** `data/processed/triage.csv` (per page), `documents.csv`, `doc_features_raw.csv`, `doc_features.csv` (per document). Text outputs (`pages.jsonl`, `text/`, `ocr/`) are rebuilt locally.
 
 ## Pipeline
 
 ```
-python -m ingest.scrape --verify     # 26/26 PDFs match the manifest
+python -m ingest.scrape --verify     # verify all 42 PDFs against the manifest
 python -m ingest.triage              # data/processed/triage.csv: text / scanned / blank per page
 python -m ingest.ocr --workers 6     # Tesseract on scanned pages, cached in data/processed/ocr/
 python -m ingest.clean               # pages.jsonl + documents.csv
 ```
 
 Then run the notebooks in order: `01_data_cleaning` → `02_eda` → `03_preprocessing`. Every step caches its output, so reruns are fast.
+The committed Phase 1 findings report still documents the earlier 26-document snapshot and must not be read as
+an analysis of the expanded 42-document corpus.
 
 ### Parsing, KG, index (CPU)
 
@@ -97,23 +110,27 @@ Authoring guide: [docs/qa_annotation_guide.md](docs/qa_annotation_guide.md). Too
 
 ## Cleaning summary
 
-- **Page triage:** 1,827 text pages, 1,165 scanned (Finance Acts 2025/2026 and Income Tax Rules), 0 blank. Scans are found by body characters after header removal plus a rendered ink check.
-- **OCR:** all 1,165 scanned pages. Each OCR page is scored by the share of words found in the text-layer vocabulary; 602 pages under 0.6 (mostly Rules form screenshots) are flagged and excluded, leaving 2,390 usable pages.
+Current metadata snapshot (42 documents):
+
+- **Page triage:** 3,512 pages total; 1,175 classified as scanned and 70 empty after cleaning. Scans are found by body characters after header removal plus a rendered ink check.
+- **OCR:** all 1,175 scanned pages have OCR output. Each OCR page is scored by the share of words found in the text-layer vocabulary; 599 are flagged as low quality and excluded, leaving 2,913 usable pages across the corpus.
 - **Text normalisation:** Unicode NFKC, ligatures, quotes and dashes, whitespace, de-hyphenation across lines.
-- **Header/footer removal:** 5,050 repeated lines and page numbers removed (3-4% of characters for most documents).
-- **Metadata:** `doc_type` normalised, `year` derived for every document; `version_date` missing for the 3 Finance Acts, `status` unknown for all.
-- **Duplicates:** 0 exact; 3 near-duplicate HBL schedules (5-gram Jaccard ≥ 0.8), flagged but kept for period comparisons.
+- **Header/footer removal:** repeated lines and page numbers removed during cleaning; per-document counts are in `data/processed/documents.csv`.
+- **Metadata:** `doc_type` normalised and `year` derived where possible; some version dates and source URLs still need verification.
+- **Duplicates:** exact and near-duplicate checks are recorded in `data/processed/documents.csv`; near-duplicate schedules are flagged, not removed, to preserve period comparisons.
 - **Scaling:** per-document numeric features are log1p-transformed when skewed, then standardised and min-max scaled (`doc_features.csv`). Text is not scaled.
 
 ## Key findings
 
-Full report with figures: [reports/phase1_findings.md](reports/phase1_findings.md).
+The detailed findings and figures in [reports/phase1_findings.md](reports/phase1_findings.md) describe the
+26-document Phase 1 snapshot (2026-11-09), not the expanded corpus. Re-run the analysis and refresh that report
+before citing its corpus-level findings as current.
 
-1. 39% of pages are scanned; OCR is reliable on Gazette scans (median word validity 0.83-0.94) but not on the Rules' form screenshots (0.35).
-2. The corpus is 81% BANK by documents but 78% FBR by tokens, and has no SBP/SECP documents yet. Sampling for QA must be stratified.
-3. Pages are not chunks: bank pages have a median of 883 tokens (88% over 512) and FBR pages 472 (41% over 512).
-4. Currency amounts per page (6.5 vs 0.24), not table shape, separate fee schedules from statutes, so MetricTuple extraction (#16) targets bank schedules.
-5. Bank and FBR vocabularies barely overlap; HBL schedules from different periods are near-copies.
+1. The current corpus spans BANK, FBR, SBP, and SECP; FBR remains the largest by usable tokens (about 67%).
+2. SBP and SECP together contribute 16 documents. SECP text is retrieval-only; source URLs and version details need confirmation.
+3. Page-level and parse outputs are not interchangeable: the current parse report covers 15,453 units, 5,388 parents, and 7,382 child chunks (maximum child length 447 tokenizer tokens).
+4. The rule KG contains 13,907 nodes and 15,828 edges, with no edges lacking chunk provenance; LLM extractions have not yet been merged.
+5. These are corpus/build checks, not benchmark results. The 20-item seed runs are smoke tests only; use the authored dev/test sets for claims about system performance.
 
 ## Running the notebooks
 

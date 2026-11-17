@@ -9,7 +9,7 @@
 
 - **Repo:** https://github.com/ayeshayyyy/agentic-graphrag-pk-finreg (private).
   - `main`: Phase 1 (cleaning, EDA, preprocessing; PRs #83-#86).
-  - `done` is pushed; current branch is `stage3-complete`. Latest pushed project commit is `06d76a3`
+  - `done` is pushed; current branch is `stage3-complete`. Latest pushed project commit is `0e2e578`
     (expanded SBP corpus/parser and metadata refresh).
     No PR from `done` to `main` is recorded.
 - **Plan:** `PROJECT_PLAN.md`. **Backlog:** GitHub issues (`.github/issues.yml`).
@@ -48,9 +48,9 @@
   provenance; **0 LLM extraction records** and no reviewed entity merges.
 - `docs/corpus.md` now lists 28 candidate documents despite a 15-20 document target. The target/rationale and
   exact Kaggle dataset contents need a deliberate final review.
-- `README.md` and `reports/phase1_findings.md` still describe the earlier 26-document snapshot. Refresh them,
-  the notebook outputs/figures, and derived statistics against the 42-document corpus before treating Phase 1
-  results as current.
+- `README.md` now describes the 42-document snapshot and labels the old Phase 1 findings as historical.
+  `reports/phase1_findings.md` still describes the 26-document snapshot; refresh it, notebook outputs/figures,
+  and derived statistics against the expanded corpus before treating Phase 1 findings as current.
 - The expanded corpus changes include refreshed `data/processed/documents.csv`, `data/processed/triage.csv`,
   `data/raw/manifest.csv`, `docs/corpus.md`, `docs/manual_download.md`, notebooks 01-03,
   `reports/kg_stats.json`, `reports/parse_report.json`, `src/agents/query.py`, `src/ingest/parse.py`,
@@ -99,8 +99,8 @@ the prompt (now no example; the validator also checks that 60% of answer words o
 1. Verify the 16 manually imported SBP/SECP `source_url` values and version metadata against the original
    browser/download records; confirm the SECP retrieval-only restriction and that no restricted source text
    entered training or public artifacts. Verify the 42 raw PDFs against the manifest.
-2. Refresh Phase 1 notebook outputs, figures, `reports/phase1_findings.md`, `README.md`, and any affected parse/KG
-   stats for the 42-document corpus. Resolve the 15-20 vs 28-document curation mismatch in `docs/corpus.md`.
+2. Refresh Phase 1 notebook outputs, figures, `reports/phase1_findings.md`, and any affected parse/KG stats for
+   the 42-document corpus. Resolve the 15-20 vs 28-document curation mismatch in `docs/corpus.md`.
 3. Rebuild and validate parse/KG/index/bundle after code and corpus changes; the current seed GPU RunRecords are
    smoke tests only and must be rerun against the frozen code if needed.
 4. Continue with the outstanding inputs and stages in [When inputs arrive](#when-inputs-arrive) and
