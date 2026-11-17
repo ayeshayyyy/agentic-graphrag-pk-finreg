@@ -9,8 +9,8 @@
 
 - **Repo:** https://github.com/ayeshayyyy/agentic-graphrag-pk-finreg (private).
   - `main`: Phase 1 (cleaning, EDA, preprocessing; PRs #83-#86).
-  - `done` is pushed; current branch is `stage3-complete`. Latest pushed project commit is `0e2e578`
-    (expanded SBP corpus/parser and metadata refresh).
+  - `done` is pushed; current branch is `stage3-complete`. Latest pushed project commit is `56878ae`
+    (README updated for the expanded corpus).
     No PR from `done` to `main` is recorded.
 - **Plan:** `PROJECT_PLAN.md`. **Backlog:** GitHub issues (`.github/issues.yml`).
 - **Project stage:** the core pipeline, systems, evaluation, demo, and GPU notebooks are implemented. The T4
