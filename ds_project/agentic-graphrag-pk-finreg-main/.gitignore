@@ -32,3 +32,6 @@ notebooks/.ipynb_checkpoints/
 data/runs/**/judge.jsonl
 data/demo/
 data/kg/gold_annotation.csv
+data/runs/*_canned_retrieval/
+data/qa/batch_*.csv
+data/qa/pilot_*
