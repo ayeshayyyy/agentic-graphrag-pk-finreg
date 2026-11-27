@@ -4,9 +4,19 @@ Multi-hop QA and compliance analysis over SBP, SECP and FBR regulations, built f
 
 ## Setup
 
-```
+**Linux / macOS:**
+```bash
 python -m venv .venv
-.venv/Scripts/pip install -e ".[dev]"
+source .venv/bin/activate
+pip install -e ".[dev]"
+pytest
+```
+
+**Windows (PowerShell):**
+```powershell
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install -e ".[dev]"
 pytest
 ```
 
@@ -68,8 +78,7 @@ python -m ingest.clean               # pages.jsonl + documents.csv
 ```
 
 Then run the notebooks in order: `01_data_cleaning` → `02_eda` → `03_preprocessing`. Every step caches its output, so reruns are fast.
-The committed Phase 1 findings report still documents the earlier 26-document snapshot and must not be read as
-an analysis of the expanded 42-document corpus.
+See [reports/phase1_findings.md](reports/phase1_findings.md) for the refreshed 42-document dataset profile and Phase 1 findings.
 
 ### Parsing, KG, index (CPU)
 
@@ -97,12 +106,26 @@ A0 dense RAG · A1 BM25+dense · A2 graph only · A3 no table metrics · A4 full
 
 Everything that runs an LLM is a Colab/Kaggle notebook in [gpu/](gpu/README.md), fed by a private bundle (`python scripts/make_gpu_bundle.py`).
 
-### Demo
+### Demo and local deployment
 
-```
-python app/app.py --cached                       # no GPU: replays data/demo/cached_answers.jsonl
-python app/app.py --llm ollama:qwen2.5:1.5b      # live on CPU
-```
+No public hosted URL is deployed; the Gradio web app ([app/app.py](app/app.py)) runs locally at `http://127.0.0.1:7860` (or with `--share` on Colab/Kaggle).
+
+1. **Cached mode (no GPU or LLM server needed):**
+   Populate `data/demo/cached_answers.jsonl` from an evaluation run (if not already present), then launch:
+   ```bash
+   python scripts/cache_demo_answers.py data/runs/<run_id>/answers.jsonl   # optional if cache already exists
+   PYTHONPATH=src python app/app.py --cached --port 7860
+   ```
+2. **Live mode on CPU (Ollama):**
+   Install Ollama, pull the 1.5B model, ensure `ollama serve` is running, and launch:
+   ```bash
+   ollama pull qwen2.5:1.5b
+   HF_HUB_OFFLINE=1 PYTHONPATH=src python app/app.py --system A4 --llm ollama:qwen2.5:1.5b --port 7860
+   ```
+3. **Live mode on GPU (Colab / Kaggle T4, with public share link):**
+   ```bash
+   PYTHONPATH=src python app/app.py --system A4 --llm hf:Qwen/Qwen2.5-1.5B-Instruct --share
+   ```
 
 ### QA benchmark
 
@@ -122,9 +145,7 @@ Current metadata snapshot (42 documents):
 
 ## Key findings
 
-The detailed findings and figures in [reports/phase1_findings.md](reports/phase1_findings.md) describe the
-26-document Phase 1 snapshot (2026-11-09), not the expanded corpus. Re-run the analysis and refresh that report
-before citing its corpus-level findings as current.
+The detailed findings and figures in [reports/phase1_findings.md](reports/phase1_findings.md) have been refreshed for the 42-document corpus snapshot (with `02_eda.ipynb` and `03_preprocessing.ipynb` re-executed).
 
 1. The current corpus spans BANK, FBR, SBP, and SECP; FBR remains the largest by usable tokens (about 67%).
 2. SBP and SECP together contribute 16 documents. SECP text is retrieval-only; source URLs and version details need confirmation.
