@@ -15,8 +15,9 @@ These refusals are respected: the scrapers never spoof a browser or work around 
 ## Limits on use
 
 - **FBR:** the [Terms of Use](https://www.fbr.gov.pk/Term-of-Use/544) give residents and citizens of Pakistan limited permission to copy material without changes, for sharing information at no cost. Review this before publishing any document text.
-- **SECP:** `robots.txt` declares `ai-train=no, use=reference`. Do not use SECP text for fine-tuning.
-- **Banks:** the disclaimers on the HBL and Meezan sites have not been reviewed yet.
+- **SECP:** `robots.txt` declares `ai-train=no, use=reference`. SECP text is used for retrieval/reference only, never for model fine-tuning (`securities-a7adf24d6aa7`, `securities-0f6dadf61cf8`, manually downloaded 2026-11-17).
+- **SBP:** public regulatory circulars and Prudential Regulations (`state-*`, 14 documents manually downloaded 2026-11-17; URLs in `data/raw/manifest.csv` follow SBP's URL scheme and cannot be auto-verified via `ingest.scrape --verify` due to HTTP 403).
+- **Banks:** HBL and Meezan schedules are public documents on their websites; keep raw PDFs private.
 
 Raw PDFs stay out of git. Only `data/raw/manifest.csv` is committed.
 

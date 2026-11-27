@@ -1,7 +1,13 @@
-# Curated corpus (issue #13) — draft
+# Curated corpus (issue #13)
 
-Target: 15-20 documents chosen around the proposal's three example questions, including the amending
-documents. **Status: all four sources are in: FBR, banks, SBP (#7) and SECP (#8); SBP/SECP added 2026-11-17 by manual download. 42 documents.**
+Target: 15-20 core documents chosen around the proposal's three example questions, including the amending
+documents. **Status: all four sources are in — FBR (5), HBL (20, including 2025/2026 schedules and addenda),
+Meezan Bank (1), SBP (14, #7) and SECP (2, #8); SBP/SECP added 2026-11-17 by manual download. Total: 42 documents
+in `data/raw/manifest.csv` and `data/processed/documents.csv`.**
+
+> **Note on 15–20 vs. 28 vs. 42 counts:** The proposal targeted 15–20 core documents; the table below lists 28 logical
+> entries (grouping HBL's 2026 addenda under 11–12 and excluding the 2025 HBL schedules/addenda that are kept in the
+> corpus as `superseded` for period comparisons), which together equal all **42** files tracked in `data/raw/manifest.csv`.
 
 | # | doc_id | Document | Why it is in |
 |---|---|---|---|

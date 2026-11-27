@@ -1,6 +1,6 @@
 # Phase 1 findings: data cleaning, EDA and preprocessing
 
-**Date:** 2026-11-09 · **Branch:** `phase1` · **Issues:** #14 (page triage + OCR), #60 (scanned PDFs), #55 (chunk size vs. 512 tokens)
+**Date:** 2026-11-27 (refreshed for 42-doc corpus; initial 26-doc snapshot 2026-11-09) · **Branch:** `done` · **Issues:** #14 (page triage + OCR), #60 (scanned PDFs), #55 (chunk size vs. 512 tokens)
 
 Notebooks: [01 data cleaning](../notebooks/01_data_cleaning.ipynb) · [02 EDA](../notebooks/02_eda.ipynb) · [03 preprocessing](../notebooks/03_preprocessing.ipynb). Figures are in [`reports/figures/`](figures/).
 
@@ -10,13 +10,13 @@ Notebooks: [01 data cleaning](../notebooks/01_data_cleaning.ipynb) · [02 EDA](.
 |---|---:|---:|---:|---:|
 | BANK: HBL schedules of charges | 20 | 296 | 296 | 258,963 |
 | BANK: Meezan Bank schedule of charges | 1 | 22 | 22 | 13,981 |
-| FBR: Ordinance, Rules, Finance Acts 2024-2026 | 5 | 2,674 | 2,072 | 995,602 |
-| SBP, SECP | 0 | 0 | 0 | 0 |
-| **Total** | **26** | **2,992** | **2,390** | **1,268,546** |
+| FBR: Ordinance, Rules, Finance Acts 2024-2026 | 5 | 2,674 | 2,077 | 997,944 |
+| SBP: Prudential Regulations & circulars | 14 | 223 | 222 | 102,334 |
+| SECP: Companies & Dividend Regulations | 2 | 297 | 296 | 115,165 |
+| **Total** | **42** | **3,512** | **2,913** | **1,488,387** |
 
-- **Unit of observation:** a PDF page (2,992). Per-document features are aggregated over 26 documents.
-- **Document types:** 21 `schedule-of-charges`, 3 `amending-act` (Finance Acts), 1 `ordinance`, 1 `rules`.
-- **Years:** 2024 (1), 2025 (14), 2026 (11).
+- **Unit of observation:** a PDF page (3,512 across 42 documents in `data/processed/documents.csv`).
+- **Document types:** 21 `schedule-of-charges`, 3 `amending-act` (Finance Acts), 1 `ordinance`, 3 `rules`, 6 `regulation`, 8 `circular`.
 - **Sources and licences:** [`docs/data_sources.md`](../docs/data_sources.md). Raw PDFs and extracted text are not in git. The record of every file is `data/raw/manifest.csv` (sha256, URL, retrieval date).
 
 FBR documents in detail:
