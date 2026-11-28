@@ -150,6 +150,35 @@ PYTHONPATH=src python -m evaluation.stats --a data/runs/A0_test_hf-Qwen-Qwen2.5-
 - **KG extraction prompt (`src/kg/llm_extract.py`):** Designed for constrained JSON decoding (`Outlines` + Pydantic `Extraction` schema) with 0-shot and 3-shot regulatory examples (`FEW_SHOT`), requiring verbatim chunk-level `evidence` quotes. *(Omitted from the final `test` KG build due to GPU time constraints.)*
 - **Fine-tuning:** **No fine-tuning was performed.** All systems use zero-shot 4-bit inference on pre-trained `Qwen/Qwen2.5-1.5B-Instruct`. In addition, SECP's `robots.txt` specifies `ai-train=no`, so SECP documents are strictly retrieval-only.
 
+# Comparison and Analysis
+For analysis we analysed:
+## Models compared:
+* Qwen2.5-1.5B-Instruct
+* Qwen2.5-3B-Instruct
+## Prompting Strategies:
+* Zero-shot (0 examples in the prompt)
+* Three-shot (3 examples in the prompt)
+
+So in total, 4 configurations compared (2x2)
+1. Qwen2.5-1.5B-Instruct, 0-shot
+1. Qwen2.5-1.5B-Instruct, 3-shot
+1. Qwen2.5-3B-Instruct, 0-shot
+1. Qwen2.5-3B-Instruct, 3-shot
+
+## Metrics compared:
+
+* json_ok — fraction of outputs that parsed as valid structured JSON (reliability)
+* facts_per_chunk — average number of facts extracted per chunk (yield)
+* evidence_drop_rate — fraction of candidate facts discarded for lacking supporting evidence in the source text (precision / hallucination proxy)
+* sec_per_chunk — average generation time per chunk (speed/cost)
+
+## Results:
+
+Fortunately, all models returned a perfect 1.0 json_ok score so all were reliable. However, Qwen2.5-3B-Instruct at 3-shot was the clear winner across every metric that matters for this task. It had the lowest evidence_drop_rate (1.9% vs 1.5B's 8.8%), meaning nearly every result was found in the source text with only 1.5% not found. It was also the fastest (25.2s/chunk). We also ran a spot check of the actual model outputs to confirm these results. 1.5B's higher raw yield (3.1 vs 1.7 facts/chunk) turned out to be driven by high per-chunk variance — strong on some chunks, silent on others — rather than genuinely higher recall, which is a worse failure mode for a knowledge graph than a smaller, more consistent yield. 
+
+## Failures & Improvments:
+Zero shot was poor on both models (50% precision), showing extraction is highly dependent on number of examples given rather than the prompt itself. Ways to improve might include diversifying the 3shot examples, adding a seconc extraction pass and running a larger chunk size. (We currently measured at 6, but this was a limitation of the hardware cache size rather than most efficient option).
+
 # Final evaluation (`test` split, `n = 295`)
 
 Systems `A0`–`A5` were evaluated on the locked **295-item `test` set** (`265` answerable, `30` unanswerable) using 4-bit `Qwen/Qwen2.5-1.5B-Instruct` on Kaggle/Colab T4 GPUs (`data/runs/A*_test_hf-Qwen-Qwen2.5-1.5B-Instruct/`, `reports/eval_summary.csv`). Due to GPU time limits, `01_kg_extraction.ipynb`, `03_judge.ipynb` (8B faithfulness judge), `A6`, and `A7` were not completed in this submission.
@@ -188,10 +217,6 @@ Across `A0`–`A5` (`evaluation.stats`), the main failure modes on the 295 `test
 # Conclusion
 
 We built a complete, reproducible, zero-paid-API Agentic GraphRAG pipeline and a 420-item multi-hop compliance QA benchmark over 42 Pakistani financial regulation PDFs (FBR, SBP, SECP, HBL, Meezan Bank), backed by a working Gradio web app (`app/app.py`) with interactive evidence-subgraph visualization. On the locked 295-item `test` set at 1.5B parameters, **unconditional Graph + Hybrid (`A5`) achieved the highest strict accuracy (`kf_all = 0.2000`), evidence recall (`0.4563`), and valid citation rate (`0.7017`)**, significantly beating rule-routed `A4` (`p = 0.0110`) and dense-only `A0` (`0.1434`), while doubling unanswerable abstention compared to hybrid RAG `A1` (`0.2667` vs `0.1333`). In practice, this shows that combining a provenance-tracked regulatory KG with hybrid retrieval improves grounding, amendment tracking (`0.8023` evidence recall), and fee lookup (`0.7568` evidence recall) on free T4 GPUs, while highlighting that 3-hop synthesis and unanswerable abstention remain the key bottlenecks for 1.5B models.
-
-## QA benchmark
-
-Authoring guide: [docs/qa_annotation_guide.md](docs/qa_annotation_guide.md). Tools: `scripts/qa_tools.py` (CSV import, quote check against the source text, Cohen's kappa, stratified locked dev/test split).
 
 # Cleaning summary
 
