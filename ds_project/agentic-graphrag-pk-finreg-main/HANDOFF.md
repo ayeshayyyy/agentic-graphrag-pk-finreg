@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-11-17. Update this file at the end of each work session.
+**Last updated:** 2026-12-02. Update this file at the end of each work session.
 
 **When the user says "continue", start at [Next task](#next-task) without asking what to do.** Check
 [Waiting on the user](#waiting-on-the-user) first, but don't stop for it unless the task needs that item.
@@ -59,6 +59,10 @@
 
 **Tests:** focused SBP/parser tests: 10 passed; full suite: 69 passed; Ruff clean (`src tests scripts app`),
 all on 2026-11-17.
+
+**Viva preparation:** `docs/VIVA_GUIDE.md` contains a comprehensive Phase 1 and Phase 2 viva guide, with
+implemented functionality, measured seed results, limitations, expected viva questions, and honest distinctions
+between completed work and pending benchmark/deployment work.
 
 ### Measured so far
 
