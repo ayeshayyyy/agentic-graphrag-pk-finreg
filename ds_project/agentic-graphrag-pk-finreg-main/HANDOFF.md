@@ -62,7 +62,9 @@ all on 2026-11-17.
 
 **Viva preparation:** `docs/VIVA_GUIDE.md` contains a comprehensive Phase 1 and Phase 2 viva guide, with
 implemented functionality, measured seed results, limitations, expected viva questions, and honest distinctions
-between completed work and pending benchmark/deployment work.
+between completed work and pending benchmark/deployment work. Section 6.4 now maps answers directly to the
+pretrained-LLM rubric, including architecture, actual experiments/results, evaluation, limitations, code/config
+locations, and the current `.env` / API-key status.
 
 ### Measured so far
 

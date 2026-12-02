@@ -18,6 +18,7 @@
 4. [Research objective](#4-research-objective)
 5. [Phase 1: data preparation and EDA](#5-phase-1-data-preparation-and-eda)
 6. [Phase 2: system implementation](#6-phase-2-system-implementation)
+   - [Direct answers to the pretrained-LLM project rubric](#64-direct-answers-to-the-pretrained-llm-project-rubric)
 7. [Overall architecture](#7-overall-architecture)
 8. [Corpus and data](#8-corpus-and-data)
 9. [Parsing and chunking](#9-parsing-and-chunking)
@@ -483,6 +484,176 @@ The following remain pending or incomplete:
 - final licence review
 - M4 code and KG freeze
 - final end-to-end reproduction
+
+---
+
+## 6.4 Direct answers to the pretrained-LLM project rubric
+
+This section gives a viva-ready answer to each of the expected Phase 2 requirements. The wording separates what is implemented and measured from what is not yet a completed experiment.
+
+### 6.4.1 Pipeline design: model, embeddings, vector store, chunks, prompts, and agent
+
+**Viva answer:**
+
+> This is a pretrained-LLM RAG project, so I did not train a model from scratch. The main answer generator is Qwen2.5-1.5B-Instruct, with Qwen2.5-3B-Instruct available for the A7 ablation and the KG-extraction notebook. I use BAAI/bge-small-en-v1.5 embeddings, with normalised vectors in a FAISS inner-product index. BM25 provides lexical retrieval, and reciprocal rank fusion combines BM25 and dense rankings in the hybrid baseline.
+>
+> Documents are parsed by structure rather than split blindly by page. Embedded child chunks are capped at about 450 BGE tokens, below the embedder's 512-token limit, and linked to parent chunks of up to about 800 tokens for richer answer context. Bank table values are also represented as structured MetricTuples so fee questions can use exact values.
+>
+> The query parser is rule-based and extracts entities, bank/regulator names, document hints, section numbers, years, periods, and question intent. The agent links those entities to the graph, traverses up to two hops, checks evidence coverage, and invokes vector fallback when the graph context has gaps. It fuses evidence into a shared 1,500-token budget and at most six blocks. Qwen synthesises from those blocks using a shared citation-and-abstention prompt. Code then checks citation IDs, numbers, and textual grounding, with at most one retry.
+>
+> We chose this design because the corpus contains hierarchy, tables, amendments, and periods that plain semantic search can miss; BGE-small and Qwen 1.5B also fit the project's low-cost/free-T4 constraints. The graph adds relationships and provenance, while dense and lexical retrieval provide complementary fallbacks.
+
+| Component | Current choice | Why it is used |
+|---|---|---|
+| Main generator | Qwen2.5-1.5B-Instruct | Small open model intended for low-resource inference |
+| Larger generator/extractor candidate | Qwen2.5-3B-Instruct | A7 comparison and optional structured KG extraction |
+| Embeddings | `BAAI/bge-small-en-v1.5` | Small, CPU-capable sentence embeddings |
+| Vector index | FAISS inner-product index over normalised vectors | Fast dense retrieval; inner product corresponds to cosine similarity for normalised vectors |
+| Sparse retrieval | BM25Okapi | Strong for exact section IDs, codes, names, and terms |
+| Hybrid fusion | Reciprocal rank fusion, `k=60` | Combines rank lists without requiring their raw scores to share a scale |
+| Graph | NetworkX `MultiDiGraph` | Stores typed, directed relations and multiple provenance-bearing edges |
+| Chunking | Child <=450 tokens; parent <=800 tokens | Avoids embedder truncation while retaining context for generation |
+| Context | 1,500 tokens, at most six blocks | Same evidence budget across comparison systems |
+| Agent | LangGraph-style state flow | Makes parse, link, traversal, coverage, fallback, synthesis, and validation explicit |
+| UI | Gradio | Provides a local cached demo and live-inference option |
+
+### 6.4.2 Experiments: what was compared and what was not
+
+**Viva answer:**
+
+> I implemented multiple retrieval and agent configurations and ran them on a 20-question seed set. A0 is dense FAISS RAG, A1 is BM25 plus dense hybrid RAG, A2 is graph-only, A3 removes table metrics, A4 is the full routed GraphRAG, and A5 disables the coverage-routing decision. A6 supports a hand-corrected graph and A7 uses a 3B generator, but those configurations do not yet have final benchmark results.
+>
+> The current seed experiment compares A0, A1, and A4 with the same questions and a controlled context budget. I also measured retrieval-only evidence recall for A0-A5. The infrastructure spike compared 1.5B, 3B, and 8B memory/performance and tested constrained versus unconstrained JSON. We did not complete a systematic chunk-size sweep, a prompt-version ablation, or a full answer-quality comparison of 1.5B versus 3B. Those should not be claimed as completed.
+
+#### Seed generation comparison (GPU)
+
+The seed contains 20 questions: 18 answerable and 2 unanswerable. `kf_all` is the share of items for which every required key fact was present.
+
+| Configuration | `kf_all` / key-fact recall | Evidence recall | Citation support | Citation valid | P50 latency |
+|---|---:|---:|---:|---:|---:|
+| A0: dense FAISS | 5.56% | 66.67% | 40.00% | 85.00% | 3.395 s |
+| A1: BM25 + dense hybrid | 27.78% | 83.33% | 83.33% | 95.00% | 3.632 s |
+| A4: full routed GraphRAG | 38.89% | 72.22% | 80.00% | 80.00% | 2.584 s |
+
+These are small-sample smoke-test results, not final test-set results. A4 had the highest strict correctness in this run; A1 had the highest evidence recall and citation validity. A4's numerical lead does not establish that it is generally better.
+
+#### Retrieval-only evidence recall
+
+| Configuration | Evidence recall |
+|---|---:|
+| A0: dense | 66.7% |
+| A1: hybrid | 83.3% |
+| A2: graph-only | 72.2% |
+| A3: graph without metrics | 72.2% |
+| A4: full | 72.2% |
+| A5: no routing | 77.8% |
+
+#### Infrastructure/model-format experiment
+
+The T4 spike measured Qwen2.5-1.5B, Qwen2.5-3B, and Granite 3.1 8B judge memory and generation behaviour. For constrained JSON:
+
+| Model | Valid JSON without Outlines | Valid JSON with Outlines |
+|---|---:|---:|
+| Qwen2.5-1.5B | 1/4 | 4/4 |
+| Qwen2.5-3B | 3/4 | 4/4 |
+
+Peak VRAM was 1.54 GB for 1.5B, 2.33 GB for 3B, and 5.57 GB for the 8B judge.
+
+#### Experiment gaps to acknowledge
+
+- The full dev and test comparisons have not been completed.
+- The 300–500-item double-reviewed benchmark is not complete; only the 20-item seed exists.
+- There is no controlled chunk-size sweep. Current chunk limits are design choices, informed by the embedder limit and measured parser checks.
+- There is no controlled prompt-version ablation. A shared prompt is used to keep system comparisons fair; prompt fixes were made during development, but not evaluated as a formal prompt experiment.
+- There is no completed answer-quality comparison on the same benchmark between the 1.5B and 3B generators.
+- A6 requires reviewed, hand-corrected KG data and does not yet have final results.
+
+### 6.4.3 Evaluation: questions, metrics, and current evidence
+
+**Viva answer:**
+
+> I evaluate with a 20-question seed set containing answerable and unanswerable questions, with required key facts and source evidence. I measure strict all-key-facts correctness, key-fact recall, evidence recall in the context passed to the generator, citation validity, citation support, abstention, and response latency. These metrics evaluate both retrieval and answer behaviour rather than relying on a subjective statement that the demo works.
+>
+> On the current GPU seed smoke test, A0, A1, and A4 had strict correctness of 5.56%, 27.78%, and 38.89%, respectively. Evidence recall was 66.67%, 83.33%, and 72.22%. The CPU A0-versus-A4 comparison showed a numerical improvement for A4, but the paired bootstrap confidence interval included zero and McNemar's p-value was 0.69. Therefore, I cannot claim statistically significant superiority. These results show the pipeline runs and expose failure modes; they are not a replacement for the planned full benchmark.
+
+Metrics are calculated as follows:
+
+| Metric | What it answers |
+|---|---|
+| Key-fact recall | How many required facts appear in the generated answer |
+| `kf_all` | Whether every required key fact is present |
+| Evidence recall | Whether gold source evidence was supplied to the generator |
+| Citation validity | Whether citations and numeric claims pass code validation |
+| Citation support | Whether cited blocks contain gold evidence or key facts |
+| Abstention | Whether the model abstains on unanswerable questions and answers answerable ones |
+| P50 / mean latency | How long the system takes to answer |
+
+The current test set is **not** a held-out final test set. The QA tools, stratified split, and test-lock mechanism exist, but the larger QA authoring and final runs remain pending.
+
+### 6.4.4 Limitations and analysis: where it fails
+
+**Viva answer:**
+
+> The most visible failures are selecting the wrong row from a fee table when similar amounts occur close together, missing amendments, failing temporal comparisons, and occasionally missing an entity or section during linking. The 1.5B generator can also abstain on answerable items or answer unanswerable ones. OCR quality is uneven, and low-quality OCR pages can damage retrieval. The graph is currently rule-built; LLM extractions have not been merged, and the final benchmark and judge/human calibration are still pending.
+>
+> I would improve the system by disambiguating table rows with stronger row/column and product matching, improving entity linking and amendment relations, adding reviewed LLM-extracted graph facts, tuning only against a proper dev set, calibrating abstention, and evaluating on a larger double-reviewed benchmark. I would then run the locked test set once after freezing the code and prompts.
+
+| Limitation | Evidence/current impact | Improvement |
+|---|---|---|
+| Small seed QA | 20 items are too few for reliable generalisation claims | Build 300–500 source-grounded questions and double-review them |
+| Similar fee rows | A real amount can be cited from the wrong row | Improve table row/column context, entity matching, and period filtering |
+| Amendment weakness | Amendment questions are often missed by current systems | Improve amendment parsing, edge validation, and targeted retrieval |
+| Temporal comparisons | Period comparisons may retrieve one version but not both | Add explicit two-period retrieval checks and evaluate on temporal items |
+| Entity linking | Some definitions/provisions are not linked to the correct KG node | Expand aliases, evaluate linker recall, and review candidate matches |
+| Small generator | 1.5B model has limited reasoning and weak abstention | Compare larger models on the same fixed benchmark |
+| OCR noise | Low-quality pages can contribute noisy text | Improve page-level OCR quality gates and manual review of important pages |
+| LLM KG extraction | No LLM extraction records are merged yet | Annotate gold chunks, run the GPU bake-off, and score precision/recall |
+| Incomplete evaluation | No final dev/test, judge, or human rating results | Complete dev tuning, lock and run test once, then calibrate judge against raters |
+| Corpus/licence status | Some source metadata and licences need confirmation | Verify sources and document per-source sharing/training rules |
+
+### 6.4.5 Prompts, configs, and reproducibility
+
+**Viva answer:**
+
+> Prompts and implementation settings are stored in the repository. The answer system prompt, context packing, citation labels, and validator are in `src/agents/answer.py`. The system configurations A0–A7, hop limit, retrieval mode, routing flag, context budget, and time budget are in `src/agents/flow.py`. Retrieval settings and the embedder/index logic are in `src/retrieval/index.py`. LLM backends and model loading are in `src/llm/backends.py`. The GPU notebooks and their README document GPU-specific setup and jobs.
+>
+> We use the same answer prompt, context budget, and citation validator across systems to make retrieval comparisons fair. We did not complete a formal prompt-version ablation, so I would describe prompt iteration as implementation refinement, not as a measured experiment.
+
+| What to inspect | Repository location |
+|---|---|
+| System prompt, context budget, block labels, validation | `src/agents/answer.py` |
+| A0–A7 settings, routing, hop limit, time budget | `src/agents/flow.py` |
+| BGE model, FAISS, BM25, RRF | `src/retrieval/index.py` |
+| HF, Ollama, and canned LLM backends | `src/llm/backends.py` |
+| GPU job setup and model notes | `gpu/README.md` and `gpu/*.ipynb` |
+| Dependencies and optional extras | `pyproject.toml` and `requirements.txt` |
+| Corpus source and hash metadata | `data/raw/manifest.csv` |
+| QA writing rules | `docs/qa_annotation_guide.md` |
+| Evaluation metrics | `src/evaluation/metrics.py` |
+
+The notebooks and configs are in Git. Private data products such as raw PDFs, extracted text, indexes, and GPU bundles are excluded from Git and shared through private storage.
+
+### 6.4.6 API keys and `.env`
+
+**Viva answer:**
+
+> The current default pipeline does not require an external paid LLM API key. The Hugging Face model used is public and can be downloaded without a token under ordinary access; Ollama runs locally; and the canned backend is for tests. The code selects a backend using a CLI argument or the optional `PKFINREG_LLM` environment variable. `PKFINREG_RUNS` can optionally change where evaluation outputs are written.
+>
+> `.env` is listed in `.gitignore`, so a local secret file is not committed. At the time this guide was updated, the repository does not contain a `.env.example`, and the Python code does not load `.env` automatically. Therefore, I should not claim that `.env.example` is already implemented. No API key is required for the documented public-model/local workflows. If a private model or gated service is used later, its token must be supplied through a local environment variable or approved secret manager, never committed to Git. The release checklist should add a minimal example file if environment-based setup is formally required.
+
+Current relevant environment variables:
+
+| Variable | Required? | Purpose |
+|---|---|---|
+| `PKFINREG_LLM` | No | Default backend/model if the CLI does not specify one; defaults to `canned` |
+| `PKFINREG_RUNS` | No | Optional override for the evaluation run-output directory |
+| `HF_TOKEN` | No for current public models | Only relevant if a future model or resource requires Hugging Face authentication; never commit a value |
+
+The repository ignores `.env`. An example file must contain names and placeholder values only, never actual credentials.
+
+### Short combined answer for the examiner
+
+> This is a pretrained-LLM project, not a model-training project. Its implemented pipeline combines Qwen2.5-1.5B generation, BGE-small embeddings, FAISS dense retrieval, BM25, NetworkX graph traversal, a rule-routed LangGraph workflow, parent-child chunking, a shared citation prompt, and code-based validation. We ran seed comparisons among dense, hybrid, and full GraphRAG systems, plus retrieval-only and T4 constrained-output tests. On the 20-item GPU seed, A4 had the highest strict correctness, while A1 had the highest evidence recall and citation validity. The CPU A0/A4 difference was not statistically significant, so the results are preliminary. The main failures are fee-row confusion, amendments, temporal comparisons, entity linking, and abstention. Prompts and configs are in the repository. The default local/public-model setup needs no paid API key; `.env` is ignored, but an `.env.example` has not yet been added.
 
 ---
 
