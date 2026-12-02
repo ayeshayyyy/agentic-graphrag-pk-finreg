@@ -216,3 +216,15 @@ No. It runs locally and has cached and live modes, but there is no public deploy
 ## Closing statement
 
 > I built a working prototype that combines document processing, graph and vector retrieval, a small LLM, and citation checks for Pakistani financial regulations. The parsing and system components are implemented, and seed tests show the pipeline runs. The results are still preliminary: a larger reviewed benchmark, full experiments, and public deployment are the main remaining steps.
+
+## Short answers to the Phase 2 requirements
+
+**Pipeline design:** I use Qwen2.5-1.5B to answer questions, BGE-small embeddings with FAISS for semantic search, and BM25 for exact terms. Documents are split into child chunks of up to 450 tokens, linked to parent chunks of up to 800 tokens. A graph-aware workflow retrieves and checks evidence, then the model answers using a 1,500-token context. Code validates citations and numbers.
+
+**Experiments:** I compared dense retrieval (A0), hybrid BM25+dense (A1), and full GraphRAG (A4) on the same 20-question seed set. A retrieval-only comparison also covered A0–A5. A T4 test compared 1.5B, 3B, and 8B model memory, and tested constrained JSON. Full test-set, prompt-version, and chunk-size comparisons are not yet done.
+
+**Evaluation:** On the 20-question GPU seed, strict key-fact scores were A0 5.56%, A1 27.78%, and A4 38.89%; evidence recall was 66.67%, 83.33%, and 72.22%. A1 had the strongest evidence recall. These are preliminary results, not proof that one system is generally best; the seed set is small.
+
+**Limitations:** The system can select the wrong fee row, miss amendments or period changes, and fail to link a question to the right section. The small model may also answer when it should abstain. A larger reviewed benchmark, improved table and amendment retrieval, and full dev/test evaluation are needed.
+
+**Prompts and configs:** The answer prompt and citation checks are in `src/agents/answer.py`; system settings are in `src/agents/flow.py`; retrieval and embedding settings are in `src/retrieval/index.py`; model backends are in `src/llm/backends.py`. GPU notebooks are in `gpu/`. The default setup needs no paid API key. `.env` is ignored, but `.env.example` is not currently included.

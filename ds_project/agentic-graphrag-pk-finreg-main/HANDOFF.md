@@ -62,7 +62,8 @@ all on 2026-11-17.
 
 **Viva preparation:** `docs/VIVA_GUIDE.md` is a concise, plain-language Phase 1 and Phase 2 viva script with
 the system flow, measured seed results, current limitations, short answers to likely questions, and clear
-distinctions between implemented work and pending final evaluation/deployment.
+distinctions between implemented work and pending final evaluation/deployment. Its final section gives concise
+spoken answers to the five Phase 2 rubric points on pipeline, experiments, evaluation, limitations, and configs.
 
 ### Measured so far
 
